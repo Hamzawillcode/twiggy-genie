@@ -5,7 +5,6 @@ services:
     plan: free
     region: singapore
     dockerfilePath: ./Dockerfile
-    dockerCommand: /bin/sh -c "node scripts/migrate.ts && exec node src/server.ts"
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL

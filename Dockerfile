@@ -22,4 +22,4 @@ ENV NODE_ENV=production HOST=0.0.0.0 PORT=3030
 USER node
 EXPOSE 3030
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-CMD ["node","src/server.ts"]
+ENTRYPOINT ["/bin/sh", "-c", "node scripts/migrate.ts && exec node src/server.ts"]
