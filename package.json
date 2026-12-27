@@ -1,0 +1,42 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test:agentic": "node eval/agentic.ts",
+    "test:hosted": "node eval/agentic.ts --require-model",
+    "rag:index": "node scripts/rag-export.ts && python -m rag.index",
+    "rag:benchmark": "python -m rag.benchmark",
+    "rag:live": "node eval/rag-live.ts",
+    "rag:test": "python -m unittest discover -s rag -p test_*.py",
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "db:setup": "node scripts/local-db.ts setup",
+    "db:start": "node scripts/local-db.ts start",
+    "db:stop": "node scripts/local-db.ts stop",
+    "db:status": "node scripts/local-db.ts status",
+    "db:shell": "node scripts/local-db.ts shell",
+    "db:migrate": "node scripts/migrate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/*.test.ts",
+    "test:web": "node tests/browser.ts",
+    "eval": "node eval/run.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/node": "^24",
+    "@types/pg": "^8",
+    "playwright": "^1.57.0",
+    "typescript": "^5.9.3"
+  }
+}

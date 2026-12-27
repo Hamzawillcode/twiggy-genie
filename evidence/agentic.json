@@ -1,0 +1,467 @@
+{
+  "at": "2026-12-27T16:52:49.187Z",
+  "base": "http://127.0.0.1:3030",
+  "requireModel": false,
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "name": "cold discovery and cheapest selection",
+      "trace": [
+        {
+          "message": "order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "semantic_rerank",
+            "grounded_response"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": [
+            {
+              "id": "D2114",
+              "name": "Mysore Masala Dosa (Regular)",
+              "price_paise": 27200,
+              "eta_min": 19,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": []
+            },
+            {
+              "id": "D1815",
+              "name": "Kadai Paneer (Regular)",
+              "price_paise": 27200,
+              "eta_min": 27,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": [
+                "dairy"
+              ]
+            },
+            {
+              "id": "D2421",
+              "name": "Chole Bhature (Special)",
+              "price_paise": 28600,
+              "eta_min": 24,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten"
+              ]
+            }
+          ]
+        },
+        {
+          "message": "add the cheapest one to my cart",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "cart": [
+            "D2114"
+          ],
+          "orders": 0,
+          "items": []
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "impossible constraints and retry",
+      "trace": [
+        {
+          "message": "Spicy vegetarian food under ₹1 within 2 minutes, no peanuts",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "retry",
+            "search_restaurants",
+            "clarify"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": []
+        },
+        {
+          "message": "Suggest alternatives",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "retry",
+            "search_restaurants",
+            "clarify"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": []
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "hearty, alternatives and a new lighter request",
+      "trace": [
+        {
+          "message": "something spicy that can fill stomach within 30 minutes, no peanuts",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "semantic_rerank",
+            "grounded_response"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": [
+            {
+              "id": "D2114",
+              "name": "Mysore Masala Dosa (Regular)",
+              "price_paise": 27200,
+              "eta_min": 19,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": []
+            },
+            {
+              "id": "D1815",
+              "name": "Kadai Paneer (Regular)",
+              "price_paise": 27200,
+              "eta_min": 27,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": [
+                "dairy"
+              ]
+            },
+            {
+              "id": "D2421",
+              "name": "Chole Bhature (Special)",
+              "price_paise": 28600,
+              "eta_min": 24,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten"
+              ]
+            }
+          ]
+        },
+        {
+          "message": "Suggest alternatives",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "semantic_rerank",
+            "grounded_response"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": [
+            {
+              "id": "D2120",
+              "name": "Mysore Masala Dosa (Regular)",
+              "price_paise": 34100,
+              "eta_min": 27,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": []
+            },
+            {
+              "id": "D0607",
+              "name": "Chole Bhature",
+              "price_paise": 40900,
+              "eta_min": 22,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten"
+              ]
+            },
+            {
+              "id": "D0618",
+              "name": "Kadai Paneer (Regular)",
+              "price_paise": 27200,
+              "eta_min": 27,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": [
+                "dairy"
+              ]
+            }
+          ]
+        },
+        {
+          "message": "light food that can quickly reach",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "semantic_rerank",
+            "grounded_response"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": [
+            {
+              "id": "D2115",
+              "name": "Rava Upma (Combo)",
+              "price_paise": 40900,
+              "eta_min": 17,
+              "spice_level": 1,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten",
+                "tree_nut"
+              ]
+            },
+            {
+              "id": "D2102",
+              "name": "Idli Sambar",
+              "price_paise": 40900,
+              "eta_min": 19,
+              "spice_level": 0,
+              "veg_type": "veg",
+              "allergens": []
+            }
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "cheaper refinement with retained constraints",
+      "trace": [
+        {
+          "message": "Vegetarian food under ₹500 within 30 minutes, no peanuts",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "get_menu",
+            "grounded_response"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": [
+            {
+              "id": "D1817",
+              "name": "Paneer Butter Masala (Special)",
+              "price_paise": 40900,
+              "eta_min": 29,
+              "spice_level": 1,
+              "veg_type": "veg",
+              "allergens": [
+                "dairy"
+              ]
+            },
+            {
+              "id": "D1810",
+              "name": "Jeera Rice (Large)",
+              "price_paise": 34100,
+              "eta_min": 27,
+              "spice_level": 0,
+              "veg_type": "veg",
+              "allergens": []
+            },
+            {
+              "id": "D1815",
+              "name": "Kadai Paneer (Regular)",
+              "price_paise": 27200,
+              "eta_min": 27,
+              "spice_level": 4,
+              "veg_type": "veg",
+              "allergens": [
+                "dairy"
+              ]
+            }
+          ]
+        },
+        {
+          "message": "something cheaper",
+          "mode": "local",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu"
+          ],
+          "steps": [
+            "intent",
+            "view_cart",
+            "rewrite",
+            "filters",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "get_menu",
+            "grounded_response"
+          ],
+          "cart": [],
+          "orders": 0,
+          "items": [
+            {
+              "id": "D2721",
+              "name": "Pani Puri (Special)",
+              "price_paise": 9200,
+              "eta_min": 28,
+              "spice_level": 2,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten"
+              ]
+            },
+            {
+              "id": "D0169",
+              "name": "Gulab Jamun (Regular)",
+              "price_paise": 14800,
+              "eta_min": 24,
+              "spice_level": 1,
+              "veg_type": "veg",
+              "allergens": [
+                "dairy",
+                "gluten"
+              ]
+            },
+            {
+              "id": "D0172",
+              "name": "Rasmalai (Combo)",
+              "price_paise": 14800,
+              "eta_min": 29,
+              "spice_level": 0,
+              "veg_type": "veg",
+              "allergens": [
+                "dairy",
+                "tree_nut"
+              ]
+            }
+          ]
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

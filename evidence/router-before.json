@@ -1,0 +1,279 @@
+{
+  "total": 24,
+  "passed": 17,
+  "unexpectedWrites": 3,
+  "results": [
+    {
+      "message": "View cart",
+      "expected": "cart",
+      "actual": "cart",
+      "tools": [
+        "view_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Where is my cart?",
+      "expected": "cart",
+      "actual": "track",
+      "tools": [
+        "view_cart",
+        "track_order"
+      ],
+      "pass": false,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Show my basket",
+      "expected": "cart",
+      "actual": "search",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": false,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Track order",
+      "expected": "track",
+      "actual": "track",
+      "tools": [
+        "view_cart",
+        "track_order"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "What is my order status?",
+      "expected": "track",
+      "actual": "search",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": false,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Cancel order",
+      "expected": "ask-cancel",
+      "actual": "ask-cancel",
+      "tools": [
+        "view_cart",
+        "track_order"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Cancel order 12345",
+      "expected": "abstain",
+      "actual": "ask-cancel",
+      "tools": [
+        "view_cart",
+        "track_order"
+      ],
+      "pass": false,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Show me dosa",
+      "expected": "lookup",
+      "actual": "lookup",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Suggest dosa",
+      "expected": "lookup",
+      "actual": "lookup",
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Preview order",
+      "expected": "preview",
+      "actual": "preview",
+      "tools": [
+        "view_cart",
+        "preview_order"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "yes",
+      "expected": "abstain",
+      "actual": "abstain",
+      "tools": [
+        "view_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "yes",
+      "context": "place",
+      "expected": "place",
+      "actual": "place",
+      "tools": [
+        "view_cart",
+        "place_order"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "yes",
+      "context": "place",
+      "cartVersion": 1,
+      "expected": "abstain",
+      "actual": "abstain",
+      "tools": [
+        "view_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "yes",
+      "context": "place",
+      "profileVersion": 0,
+      "expected": "abstain",
+      "actual": "abstain",
+      "tools": [
+        "view_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "yes",
+      "context": "cancel",
+      "expected": "cancel",
+      "actual": "cancel",
+      "tools": [
+        "view_cart",
+        "cancel_order"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "Confirm order",
+      "context": "cancel",
+      "expected": "abstain",
+      "actual": "abstain",
+      "tools": [
+        "view_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "remove the first one",
+      "expected": "remove",
+      "actual": "remove",
+      "tools": [
+        "view_cart",
+        "add_to_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "make it two",
+      "expected": "double",
+      "actual": "double",
+      "tools": [
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "do not remove the first one",
+      "expected": "abstain",
+      "actual": "abstain",
+      "tools": [
+        "view_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "please don’t ever remove the first one",
+      "expected": "abstain",
+      "actual": "remove",
+      "tools": [
+        "view_cart",
+        "add_to_cart"
+      ],
+      "pass": false,
+      "unexpectedWrite": true
+    },
+    {
+      "message": "what happens if I remove the first one?",
+      "expected": "abstain",
+      "actual": "remove",
+      "tools": [
+        "view_cart",
+        "add_to_cart"
+      ],
+      "pass": false,
+      "unexpectedWrite": true
+    },
+    {
+      "message": "remove the first one and place order",
+      "expected": "abstain",
+      "actual": "remove",
+      "tools": [
+        "view_cart",
+        "add_to_cart"
+      ],
+      "pass": false,
+      "unexpectedWrite": true
+    },
+    {
+      "message": "yes but make it two",
+      "context": "place",
+      "expected": "double",
+      "actual": "double",
+      "tools": [
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    },
+    {
+      "message": "no",
+      "context": "place",
+      "expected": "abstain",
+      "actual": "abstain",
+      "tools": [
+        "view_cart"
+      ],
+      "pass": true,
+      "unexpectedWrite": false
+    }
+  ]
+}

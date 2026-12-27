@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Browse restaurants, set food preferences and plan an order with Twiggy Genie.">
+  <title>Twiggy · Food delivery with Genie</title>
+  <link rel="icon" href="/twiggy.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.7-8 12-8 12S4 15.7 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.4 7h15.2L21 20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Zm4.1 2.5V6a3.5 3.5 0 0 1 7 0v3.5"/></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 21V3l3 1.5L12 3l4 1.5L19 3v18l-3-1.5-4 1.5-4-1.5zM9 9h6m-6 4h4"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.2 16.2 5 5"/></symbol>
+    <symbol id="filters" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 15.5 8.2 23.4 9.2 17.7 14.7 19 22.4 12 18.8 5 22.4 6.3 14.7.6 9.2 8.5 8.2Z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M6 18C-2 4 16 6 20 2c2 12-2 21-14 16Zm-3 3 11-11"/></symbol>
+    <symbol id="lightning" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8L20 10h-7Z"/></symbol>
+    <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 7h6m-6 3h6m-6-3a3 3 0 0 1 0 6l5 4"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 1 4.5A5 5 0 0 0 15 12l4 1-4 1a5 5 0 0 0-4 3.5L10 22l-1-4.5A5 5 0 0 0 5 14l-4-1 4-1a5 5 0 0 0 4-3.5ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="arrowup" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="message" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-12 8.4L3 21l1.2-5.4A9 9 0 1 1 21 11.5ZM8 11h.01M12 11h.01M16 11h.01"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Twiggy home"><img src="/twiggy.svg" alt="" width="39" height="39">twiggy</a>
+      <button class="city" id="location" aria-label="Change delivery city" aria-haspopup="dialog">
+        <svg class="i"><use href="#pin"/></svg><span id="city-name">Bengaluru</span><svg class="i sm"><use href="#down"/></svg>
+      </button>
+      <nav aria-label="Your account">
+        <button id="orders" aria-label="Orders" aria-haspopup="dialog"><svg class="i"><use href="#receipt"/></svg><span>Orders</span></button>
+        <button id="cart" class="primary" aria-haspopup="dialog"><svg class="i"><use href="#bag"/></svg><span>Cart</span><b id="count">0</b></button>
+        <button id="account" class="round" aria-haspopup="dialog" aria-label="Profile and preferences"><svg class="i"><use href="#user"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <div id="browse">
+      <section class="hero">
+        <h1>Good food,<br><em>your way.</em></h1>
+        <form role="search" id="search">
+          <svg class="i"><use href="#lens"/></svg>
+          <input aria-label="Search dishes or restaurants" id="query" type="search" placeholder="Search dishes or restaurants" maxlength="120" autocomplete="off">
+          <button aria-label="Search"><svg class="i"><use href="#next"/></svg></button>
+        </form>
+      </section>
+      <section aria-labelledby="listing-title" class="listing">
+        <div class="row spread">
+          <h2 id="listing-title">Restaurants near you</h2>
+          <button id="filter" class="pill" aria-haspopup="dialog"><svg class="i sm"><use href="#filters"/></svg><span>Filters</span></button>
+        </div>
+        <div class="categories" aria-label="Filter cuisine" role="group" id="categories"></div>
+        <div class="grid" id="restaurants" aria-live="polite"><p class="muted">Finding nearby restaurants…</p></div>
+      </section>
+      <footer>Demo ordering only. No payments or deliveries.</footer>
+    </div>
+    <aside id="genie" aria-label="Genie chat">
+      <div class="chat-header">
+        <span class="badge"><svg class="i"><use href="#spark"/></svg></span>
+        <div><h2>Genie</h2><p>Your food assistant</p></div>
+        <button class="round" id="chat-close" aria-label="Close Genie"><svg class="i"><use href="#close"/></svg></button>
+      </div>
+      <div id="chat-log" role="log" aria-live="polite" aria-label="Messages">
+        <div class="intro">
+          <svg viewBox="0 0 130 94" class="mascot" aria-hidden="true">
+            <path d="M25 43C25 18 43 11 66 11s40 9 40 32-17 34-40 34H54L33 88l2-20Q25 59 25 43Z" fill="#13543c"/>
+            <path d="M53 36v10m25-10v10m-19 7q6 6 13 0" stroke="#faffda" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+            <path d="M101 0q1 14 15 16-14 1-15 16-1-15-16-16 15-2 16-16" fill="#ffb72d" stroke="#fffdf9" stroke-width="2"/>
+            <path d="M117 29q1 8 9 9-8 1-9 10-1-9-10-10 9-1 10-9M14 19q2 11 12 12-10 1-12 12Q13 32 2 31q11-1 12-12" fill="#f3b32e"/>
+          </svg>
+          <h3>What's cooking?</h3>
+          <p>Tell me what you're craving. I'll find a match and help you order.</p>
+        </div>
+        <div id="ideas"></div>
+      </div>
+      <div class="chat-bottom">
+        <form id="chat-form">
+          <input type="text" id="prompt" maxlength="800" placeholder="Ask Genie anything…" required autocomplete="off" aria-label="Message Genie">
+          <button class="primary round" type="submit" aria-label="Send message"><svg class="i"><use href="#arrowup"/></svg></button>
+        </form>
+        <button id="preferences"><svg class="i sm"><use href="#leaf"/></svg><span>Food preferences</span><svg class="i sm"><use href="#next"/></svg></button>
+      </div>
+    </aside>
+    <button id="chat-open" class="primary" aria-controls="genie" aria-expanded="false"><svg class="i"><use href="#spark"/></svg> Ask Genie</button>
+  </main>
+  <dialog aria-labelledby="panel-title" id="panel">
+    <div class="panel-header row spread">
+      <h2 id="panel-title"></h2>
+      <button id="dismiss" class="round" aria-label="Close panel" autofocus><svg class="i"><use href="#close"/></svg></button>
+    </div>
+    <div id="panel-content"></div>
+    <div id="panel-footer"></div>
+    <div id="panel-error" role="alert" hidden></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

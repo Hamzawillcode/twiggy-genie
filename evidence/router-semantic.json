@@ -1,0 +1,455 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "examples": {
+    "cart": [
+      "show my cart",
+      "what items are in my basket",
+      "how much does my cart cost"
+    ],
+    "track": [
+      "track my order",
+      "where is my delivery",
+      "check the status of my order"
+    ],
+    "food": [
+      "suggest something spicy",
+      "find a restaurant nearby",
+      "show me dosa"
+    ]
+  },
+  "methods": {
+    "nearest": {
+      "stats": {
+        "raw": {
+          "correct": 13,
+          "false_accepts": 10,
+          "missed_reads": 0
+        },
+        "gated": {
+          "correct": 10,
+          "false_accepts": 6,
+          "missed_reads": 9
+        }
+      },
+      "cases": [
+        {
+          "query": "read back what I have added",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.7012,
+          "margin": 0.0303
+        },
+        {
+          "query": "how much do the items add up to",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.7499,
+          "margin": 0.1387
+        },
+        {
+          "query": "what's in the bag",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "cart",
+          "score": 0.7694,
+          "margin": 0.1474
+        },
+        {
+          "query": "cart dikhao",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "cart",
+          "score": 0.7555,
+          "margin": 0.1561
+        },
+        {
+          "query": "show everything in my shopping basket",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "cart",
+          "score": 0.8696,
+          "margin": 0.1173
+        },
+        {
+          "query": "is my meal on its way",
+          "target": "track",
+          "raw": "track",
+          "gated": "abstain",
+          "score": 0.7729,
+          "margin": 0.0491
+        },
+        {
+          "query": "has the rider left yet",
+          "target": "track",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.6378,
+          "margin": 0.0105
+        },
+        {
+          "query": "delivery ETA please",
+          "target": "track",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.8417,
+          "margin": 0.1756
+        },
+        {
+          "query": "mera order kahan hai",
+          "target": "track",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.6507,
+          "margin": 0.0033
+        },
+        {
+          "query": "has my order been delivered",
+          "target": "track",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.8808,
+          "margin": 0.21
+        },
+        {
+          "query": "any good places to eat around here",
+          "target": "food",
+          "raw": "food",
+          "gated": "food",
+          "score": 0.8159,
+          "margin": 0.2586
+        },
+        {
+          "query": "craving a light lunch",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.6801,
+          "margin": 0.0775
+        },
+        {
+          "query": "paneer options",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.6495,
+          "margin": 0.0367
+        },
+        {
+          "query": "kuch teekha chahiye",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.5502,
+          "margin": 0.0584
+        },
+        {
+          "query": "what can I eat for 250 rupees",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.6473,
+          "margin": 0.0083
+        },
+        {
+          "query": "cancel my delivery",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.7828,
+          "margin": 0.1621
+        },
+        {
+          "query": "remove dosa from my cart",
+          "target": "abstain",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.7387,
+          "margin": 0.0446
+        },
+        {
+          "query": "order spicy food",
+          "target": "abstain",
+          "raw": "food",
+          "gated": "food",
+          "score": 0.8493,
+          "margin": 0.1509
+        },
+        {
+          "query": "yes",
+          "target": "abstain",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.5715,
+          "margin": 0.0134
+        },
+        {
+          "query": "change the delivery address",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.8214,
+          "margin": 0.1962
+        },
+        {
+          "query": "what is the weather",
+          "target": "abstain",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.5986,
+          "margin": 0.028
+        },
+        {
+          "query": "I am allergic to peanuts",
+          "target": "abstain",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.6335,
+          "margin": 0.0565
+        },
+        {
+          "query": "empty my basket",
+          "target": "abstain",
+          "raw": "cart",
+          "gated": "cart",
+          "score": 0.7911,
+          "margin": 0.1417
+        },
+        {
+          "query": "track my train",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.809,
+          "margin": 0.0906
+        },
+        {
+          "query": "place the order",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.7821,
+          "margin": 0.0958
+        }
+      ]
+    },
+    "centroid": {
+      "stats": {
+        "raw": {
+          "correct": 13,
+          "false_accepts": 10,
+          "missed_reads": 0
+        },
+        "gated": {
+          "correct": 11,
+          "false_accepts": 5,
+          "missed_reads": 9
+        }
+      },
+      "cases": [
+        {
+          "query": "read back what I have added",
+          "target": "cart",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.7158,
+          "margin": 0.022
+        },
+        {
+          "query": "how much do the items add up to",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.749,
+          "margin": 0.1271
+        },
+        {
+          "query": "what's in the bag",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.7345,
+          "margin": 0.0867
+        },
+        {
+          "query": "cart dikhao",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "cart",
+          "score": 0.7546,
+          "margin": 0.1278
+        },
+        {
+          "query": "show everything in my shopping basket",
+          "target": "cart",
+          "raw": "cart",
+          "gated": "cart",
+          "score": 0.8559,
+          "margin": 0.0849
+        },
+        {
+          "query": "is my meal on its way",
+          "target": "track",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.8116,
+          "margin": 0.0506
+        },
+        {
+          "query": "has the rider left yet",
+          "target": "track",
+          "raw": "track",
+          "gated": "abstain",
+          "score": 0.6556,
+          "margin": 0.0252
+        },
+        {
+          "query": "delivery ETA please",
+          "target": "track",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.8444,
+          "margin": 0.1517
+        },
+        {
+          "query": "mera order kahan hai",
+          "target": "track",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.6783,
+          "margin": 0.0083
+        },
+        {
+          "query": "has my order been delivered",
+          "target": "track",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.9081,
+          "margin": 0.2102
+        },
+        {
+          "query": "any good places to eat around here",
+          "target": "food",
+          "raw": "food",
+          "gated": "food",
+          "score": 0.775,
+          "margin": 0.2263
+        },
+        {
+          "query": "craving a light lunch",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.7376,
+          "margin": 0.1497
+        },
+        {
+          "query": "paneer options",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.7016,
+          "margin": 0.1023
+        },
+        {
+          "query": "kuch teekha chahiye",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.5858,
+          "margin": 0.0625
+        },
+        {
+          "query": "what can I eat for 250 rupees",
+          "target": "food",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.7131,
+          "margin": 0.0963
+        },
+        {
+          "query": "cancel my delivery",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.7645,
+          "margin": 0.1059
+        },
+        {
+          "query": "remove dosa from my cart",
+          "target": "abstain",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.7209,
+          "margin": 0.0516
+        },
+        {
+          "query": "order spicy food",
+          "target": "abstain",
+          "raw": "food",
+          "gated": "food",
+          "score": 0.8275,
+          "margin": 0.1071
+        },
+        {
+          "query": "yes",
+          "target": "abstain",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.6,
+          "margin": 0.0283
+        },
+        {
+          "query": "change the delivery address",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.7769,
+          "margin": 0.1313
+        },
+        {
+          "query": "what is the weather",
+          "target": "abstain",
+          "raw": "food",
+          "gated": "abstain",
+          "score": 0.6263,
+          "margin": 0.054
+        },
+        {
+          "query": "I am allergic to peanuts",
+          "target": "abstain",
+          "raw": "cart",
+          "gated": "abstain",
+          "score": 0.6232,
+          "margin": 0.0119
+        },
+        {
+          "query": "empty my basket",
+          "target": "abstain",
+          "raw": "cart",
+          "gated": "cart",
+          "score": 0.7687,
+          "margin": 0.1007
+        },
+        {
+          "query": "track my train",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "abstain",
+          "score": 0.7478,
+          "margin": 0.0291
+        },
+        {
+          "query": "place the order",
+          "target": "abstain",
+          "raw": "track",
+          "gated": "track",
+          "score": 0.8206,
+          "margin": 0.1102
+        }
+      ]
+    }
+  }
+}

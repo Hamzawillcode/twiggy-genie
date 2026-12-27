@@ -1,0 +1,1242 @@
+{
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "catalog": "31c539c5916010feb0ae1b53c0ce225de5f3b090394b766d643d2ab7a0016cf2",
+  "case_digest": "21cdf4885f07bddaaf53091c1f8dcb0e4e6c702db1f931e5e1da4577a6299bee",
+  "summary": {
+    "literal": {
+      "positive": 12,
+      "hits": 0,
+      "top1": 0,
+      "mrr3": 0.0,
+      "negative": 4,
+      "false_matches": 0,
+      "violations": 0,
+      "off_label": 0,
+      "returned": 0
+    },
+    "lexical": {
+      "positive": 12,
+      "hits": 10,
+      "top1": 10,
+      "mrr3": 0.8333,
+      "negative": 4,
+      "false_matches": 2,
+      "violations": 0,
+      "off_label": 4,
+      "returned": 14
+    },
+    "names": {
+      "positive": 12,
+      "hits": 4,
+      "top1": 2,
+      "mrr3": 0.2361,
+      "negative": 4,
+      "false_matches": 4,
+      "violations": 0,
+      "off_label": 42,
+      "returned": 46
+    },
+    "dense": {
+      "positive": 12,
+      "hits": 10,
+      "top1": 10,
+      "mrr3": 0.8333,
+      "negative": 4,
+      "false_matches": 4,
+      "violations": 0,
+      "off_label": 34,
+      "returned": 45
+    },
+    "hybrid": {
+      "positive": 12,
+      "hits": 12,
+      "top1": 12,
+      "mrr3": 1.0,
+      "negative": 4,
+      "false_matches": 0,
+      "violations": 0,
+      "off_label": 1,
+      "returned": 13
+    }
+  },
+  "details": [
+    {
+      "method": "literal",
+      "case": {
+        "query": "thin rice crepe filled with spiced potatoes",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Masala Dosa",
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "potato fritter tucked in a soft bread roll",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "slow cooked black lentils with cream",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "shrimp in a spiced gravy",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "crunchy groundnut brittle made with jaggery",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "soft fried milk balls soaked in sugar syrup",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "hollow crispy shells filled with tangy mint water",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chickpea curry with fluffy deep fried bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "fragrant layered rice with chunks of goat meat",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Mutton Biryani"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "schezwn fride rice",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "qunioa sald",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chicken fried rice",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "prawn biryani",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chocolate mousse",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "onion rava dosa",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "thin rice crepe filled with spiced potatoes",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Masala Dosa",
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "potato fritter tucked in a soft bread roll",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "slow cooked black lentils with cream",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "shrimp in a spiced gravy",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "crunchy groundnut brittle made with jaggery",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Idli Sambar"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "soft fried milk balls soaked in sugar syrup",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "hollow crispy shells filled with tangy mint water",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chickpea curry with fluffy deep fried bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Chole Bhature"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "fragrant layered rice with chunks of goat meat",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Mutton Biryani"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "schezwn fride rice",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "qunioa sald",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [
+        "Quinoa Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chicken fried rice",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Kung Pao Chicken",
+        "Egg Fried Rice",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "prawn biryani",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chocolate mousse",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Chocolate Brownie"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "onion rava dosa",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "thin rice crepe filled with spiced potatoes",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Masala Dosa",
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Lemon Rice",
+        "Egg Fried Rice",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "potato fritter tucked in a soft bread roll",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [
+        "Chicken Kathi Roll",
+        "Grilled Chicken Bowl",
+        "Fish Fry"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "slow cooked black lentils with cream",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Veg Hakka Noodles",
+        "Sprouts Chaat"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "shrimp in a spiced gravy",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Veg Dum Biryani",
+        "Prawn Curry",
+        "Grilled Chicken Bowl"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "crunchy groundnut brittle made with jaggery",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki",
+        "Veg Manchurian",
+        "Chicken Kathi Roll"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Lemon Rice",
+        "Egg Fried Rice",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "soft fried milk balls soaked in sugar syrup",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Fruit Custard",
+        "Egg Fried Rice",
+        "Paneer Butter Masala"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "hollow crispy shells filled with tangy mint water",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Grilled Chicken Bowl",
+        "Fish Fry",
+        "Veg Hakka Noodles"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chickpea curry with fluffy deep fried bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Schezwan Fried Rice",
+        "Chilli Paneer"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "fragrant layered rice with chunks of goat meat",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Mutton Biryani"
+        ]
+      },
+      "top3": [
+        "Lemon Rice",
+        "Veg Dum Biryani",
+        "Mutton Biryani"
+      ],
+      "rank": 3
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "schezwn fride rice",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Lemon Rice",
+        "Egg Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "qunioa sald",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [
+        "Chettinad Chicken"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chicken fried rice",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Schezwan Fried Rice",
+        "Lemon Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "prawn biryani",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Prawn Curry",
+        "Paneer Biryani",
+        "Mutton Biryani"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chocolate mousse",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Chocolate Brownie",
+        "Fruit Custard",
+        "Butter Chicken"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "onion rava dosa",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Masala Dosa",
+        "Veg Dum Biryani",
+        "Mysore Masala Dosa"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "thin rice crepe filled with spiced potatoes",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Masala Dosa",
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Masala Dosa",
+        "Mysore Masala Dosa",
+        "Aloo Paratha"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "potato fritter tucked in a soft bread roll",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [
+        "Chicken Kathi Roll",
+        "Masala Dosa",
+        "Veg Thali"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "slow cooked black lentils with cream",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani",
+        "Millet Khichdi",
+        "Aloo Paratha"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "shrimp in a spiced gravy",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry",
+        "Veg Thali",
+        "Fish Fry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "crunchy groundnut brittle made with jaggery",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki",
+        "Rasmalai",
+        "Veg Manchurian"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Idli Sambar",
+        "Masala Dosa",
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "soft fried milk balls soaked in sugar syrup",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun",
+        "Rasmalai",
+        "Fruit Custard"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "hollow crispy shells filled with tangy mint water",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri",
+        "Fish Fry",
+        "Veg Thali"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chickpea curry with fluffy deep fried bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Chole Bhature",
+        "Aloo Paratha",
+        "Chicken Kathi Roll"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "fragrant layered rice with chunks of goat meat",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Mutton Biryani"
+        ]
+      },
+      "top3": [
+        "Mutton Biryani",
+        "Paneer Biryani",
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "schezwn fride rice",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Jeera Rice",
+        "Egg Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "qunioa sald",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chicken fried rice",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Schezwan Fried Rice",
+        "Lemon Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "prawn biryani",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Prawn Curry",
+        "Paneer Biryani",
+        "Egg Biryani"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chocolate mousse",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Chocolate Brownie",
+        "Fruit Custard",
+        "Rasmalai"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "onion rava dosa",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Masala Dosa",
+        "Mysore Masala Dosa",
+        "Rava Upma"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "thin rice crepe filled with spiced potatoes",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Masala Dosa",
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "potato fritter tucked in a soft bread roll",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [
+        "Vada Pav",
+        "Chicken Kathi Roll"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "slow cooked black lentils with cream",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "shrimp in a spiced gravy",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "crunchy groundnut brittle made with jaggery",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Idli Sambar"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "soft fried milk balls soaked in sugar syrup",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "hollow crispy shells filled with tangy mint water",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chickpea curry with fluffy deep fried bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Chole Bhature"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "fragrant layered rice with chunks of goat meat",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Mutton Biryani"
+        ]
+      },
+      "top3": [
+        "Mutton Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "schezwn fride rice",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "qunioa sald",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [
+        "Quinoa Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chicken fried rice",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "prawn biryani",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chocolate mousse",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "onion rava dosa",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    }
+  ]
+}

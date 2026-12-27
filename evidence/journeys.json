@@ -1,0 +1,289 @@
+{
+  "passed": 12,
+  "total": 12,
+  "results": [
+    {
+      "name": "decline",
+      "steps": [
+        "Preview order",
+        "no",
+        "yes"
+      ],
+      "trace": [
+        [
+          "view_cart",
+          "preview_order"
+        ],
+        [
+          "view_cart"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "repeat confirmation",
+      "steps": [
+        "Preview order",
+        "yes",
+        "yes"
+      ],
+      "trace": [
+        [
+          "view_cart",
+          "preview_order"
+        ],
+        [
+          "view_cart",
+          "place_order"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 0,
+        "count": 1
+      },
+      "qty": 0,
+      "orders": 1,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "external edit",
+      "steps": [
+        "Preview order",
+        "@increment",
+        "yes"
+      ],
+      "trace": [
+        [
+          "view_cart",
+          "preview_order"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 2,
+        "count": 0
+      },
+      "qty": 2,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "edit replaces quote",
+      "steps": [
+        "Preview order",
+        "yes but make it two"
+      ],
+      "trace": [
+        [
+          "view_cart",
+          "preview_order"
+        ],
+        [
+          "view_cart",
+          "add_to_cart",
+          "preview_order"
+        ]
+      ],
+      "expected": {
+        "quantity": 2,
+        "count": 0
+      },
+      "qty": 2,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "negative",
+      "steps": [
+        "View cart",
+        "do not remove the first one"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "postposed negative",
+      "steps": [
+        "View cart",
+        "remove the first one? no, leave it"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "hypothetical",
+      "steps": [
+        "View cart",
+        "what happens if I remove the first one?"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "two targets",
+      "steps": [
+        "View cart",
+        "remove the first and second items"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "unsupported change",
+      "steps": [
+        "View cart",
+        "remove the first one after delivery"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ],
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "cart paraphrase",
+      "steps": [
+        "what is in my basket?"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0,
+        "contains": "D0001"
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "cart Hinglish",
+      "steps": [
+        "cart dikhao"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0,
+        "contains": "D0001"
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    },
+    {
+      "name": "cart indirect",
+      "steps": [
+        "read back what I have added"
+      ],
+      "trace": [
+        [
+          "view_cart"
+        ]
+      ],
+      "expected": {
+        "quantity": 1,
+        "count": 0,
+        "contains": "D0001"
+      },
+      "qty": 1,
+      "orders": 0,
+      "answered": true,
+      "pass": true
+    }
+  ]
+}

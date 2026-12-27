@@ -1,0 +1,18 @@
+[
+  {"query":"thin rice crepe filled with spiced potatoes","city":"Bengaluru","category":"semantic","relevant":["Masala Dosa","Mysore Masala Dosa"]},
+  {"query":"potato fritter tucked in a soft bread roll","city":"Mumbai","category":"semantic","relevant":["Vada Pav"]},
+  {"query":"slow cooked black lentils with cream","city":"Delhi","category":"semantic","relevant":["Dal Makhani"]},
+  {"query":"shrimp in a spiced gravy","city":"Hyderabad","category":"semantic","relevant":["Prawn Curry"]},
+  {"query":"crunchy groundnut brittle made with jaggery","city":"Pune","category":"semantic","relevant":["Peanut Chikki"]},
+  {"query":"steamed rice cakes with lentil stew","city":"Chennai","category":"semantic","relevant":["Idli Sambar"]},
+  {"query":"soft fried milk balls soaked in sugar syrup","city":"Bengaluru","category":"semantic","relevant":["Gulab Jamun"]},
+  {"query":"hollow crispy shells filled with tangy mint water","city":"Mumbai","category":"semantic","relevant":["Pani Puri"]},
+  {"query":"chickpea curry with fluffy deep fried bread","city":"Delhi","category":"semantic","relevant":["Chole Bhature"]},
+  {"query":"fragrant layered rice with chunks of goat meat","city":"Hyderabad","category":"semantic","relevant":["Mutton Biryani"]},
+  {"query":"schezwn fride rice","city":"Pune","category":"typo","relevant":["Schezwan Fried Rice"]},
+  {"query":"qunioa sald","city":"Chennai","category":"typo","relevant":["Quinoa Salad"]},
+  {"query":"chicken fried rice","city":"Bengaluru","category":"negative","relevant":[]},
+  {"query":"prawn biryani","city":"Mumbai","category":"negative","relevant":[]},
+  {"query":"chocolate mousse","city":"Delhi","category":"negative","relevant":[]},
+  {"query":"onion rava dosa","city":"Chennai","category":"negative","relevant":[]}
+]

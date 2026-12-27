@@ -1,0 +1,26 @@
+# Platform integration contract
+
+Local implementation based on the reviewed plan, the v1 seed, and SRS sections 1 and 5.2. Organizer wire schemas remain unconfirmed. All prices in responses use integer paise. Profile budget uses INR. Each action returns the described object. A failed REST request returns `{error:{code,message}}`. Authenticate with `Authorization: Bearer <token>`.
+
+## HTTP
+
+- `POST /api/eval/token` accepts `{diet,allergens,city,budget?}` and returns `{token}`. `POST /api/auth/register` accepts the same fields plus `email,password,address?,lat?,lng?`. `POST /api/auth/login` accepts email and password. Both return `{token,profile}`. `POST /api/auth/logout` revokes the bearer.
+- `GET /api/profile` and `PATCH /api/profile` return `{profile}`. Profile fields are id, email, diet, allergens, city, budget (nullable), address (string), lat, lng, version. Available diets veg, jain, eggetarian, nonveg. Canonical cities and allergens match v1. Omitted coordinates use a city centroid for simulation.
+- `POST /api/tools/<tool>` mirrors the MCP operations. `GET /api/orders` returns `{orders: Order[]}`. `POST /api/chat` accepts `{message:string}` and returns `{reply:string, tools:string[], options?:string[], preview?:Preview, order?:Order, mode:string}`. Chat and profile are scoped to the current user.
+- The app uses the browser origin. Use sessionStorage for bearer, never render HTML from retrieved text. Display paise in INR. No remote assets at runtime.
+
+## Commerce
+
+- `search_restaurants` takes optional query, city, cuisine, max_price_paise, min_rating, max_eta_min, max_spice, min_spice, open_now, limit, cursor (decimal string). Returns `{restaurants:Restaurant[],next_cursor?:string}`. Restaurant has `id,name,city,cuisine,is_open,rating,price_band,open_hours,min_price_paise,eta_min`. Match restaurant, dish or cuisine. Default limit 20. Exclude restaurants with no matching eligible dishes.
+- `get_menu` takes restaurant_id and optional query, include_unsafe, max_spice, min_spice, limit, cursor. Returns `{restaurant,items:Dish[],next_cursor?:string}`. Default 25. Dish has `id,restaurant_id,name,veg_type,jain_friendly,spice_level,allergens,price_paise,prep_minutes,rating,eta_min,policy_eligible,policy_reasons`. Omit descriptions from all responses.
+- `add_to_cart` takes dish_id, quantity (default 1, 0 removes, otherwise increment), optional restaurant_id, expected_cart_version, replace_cart (boolean), set_quantity (boolean for an absolute edit), swap_dish_id (ID of line to remove atomically). One restaurant, line limit 20. Returns `{cart}` as does `view_cart` with empty input. Cart has `restaurant_id,restaurant_name,items,total_paise,subtotal_paise,cart_version,eta_min,requires_high_value_step_up`. Line has `dish_id,name,quantity,price_paise,spice_level,allergens,veg_type,jain_friendly`. No extra fees.
+- `preview_order` takes optional acknowledge_high_value, prior_confirmation_id. Returns Preview with `confirmation_id,phase,requires_step_up,expires_at,pricing:{subtotal_paise,total_paise},items,eta_min,restaurant_name`. A first quote above ₹2000 has phase awaiting_step_up. To authorize after extra user confirmation, repeat preview with acknowledge_high_value true and prior_confirmation_id, then place using the new ready ID. Normal preview has phase ready. TTL 5 minutes.
+- `place_order` takes confirmation_id, optional idempotency_key and expected_total_paise. `track_order` and `cancel_order` take order_id. All return Order with `order_id,status,total_paise,items,restaurant_name,eta_min,placed_at,cancellable`. Lifecycle PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED or CANCELLED.
+
+## Internal
+
+Use native Node TypeScript, ESM, explicit `.ts` imports, type-only imports, strict compiler, no non-erasable TypeScript syntax. Root supplies `src/db.ts` exporting `pool` (pg Pool), `transaction<T>(fn:(db:PoolClient)=>Promise<T>):Promise<T>`. `src/shared.ts` exports `class AppError extends Error` constructor `(code:string,message:string,status=400)`, type `Profile` as above (id UUID string), type `ToolName`, type `CallTool = (name:ToolName,args:Record<string,unknown>)=>Promise<any>`.
+
+Commerce exports `execute(userId:string,tool:ToolName,args:Record<string,any>):Promise<any>` and `listOrders(userId:string):Promise<any[]>` from `src/commerce.ts`. Own db/002-commerce.sql for carts, previews and orders. Root owns db/001-base.sql. Tables users (id uuid primary key,email text,diet text,allergens text[],city text,budget numeric(10,2),address text,lat float8,lng float8,version int), restaurants (all v1 fields named as in JSON), dishes (all v1 fields except price is price_paise int). Lock users row before writes. Profile change increments users.version. Use database timestamps. Transition offsets in seconds 15, 90, 180, 300. Test via test-only backdating.
+
+Genie exports `chat(profile:Profile,message:string,call:CallTool):Promise<any>` from `src/genie.ts`. Root supplies a per-request authenticated real MCP client as call. Own db/003-genie.sql for per-user state. Serialize turns per user without holding a lock on users across MCP calls. No direct commerce data access. Tool errors throw AppError. UI files in web/ served at /.

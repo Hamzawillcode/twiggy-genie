@@ -1,0 +1,2123 @@
+{
+  "started": "2026-12-21T19:12:26.767Z",
+  "server": "http://127.0.0.1:3030",
+  "revision": "10750943ec1167fc1d38b05b6dd846190723b23c",
+  "dataset_sha256": "0065382e29282cd8d75f70b3552163a463a27994f5529ce3722990aa70a4d815",
+  "strict_success_rate": 0.85,
+  "stats": {
+    "scheduled": 40,
+    "completed": 40,
+    "distinct_requests": 13,
+    "passed": 34,
+    "failed": 0,
+    "unreachable": 6,
+    "missing": 0,
+    "errors": 0,
+    "tasks_with_violations": 0,
+    "model_assisted_tasks": 0,
+    "local_only_tasks": 40,
+    "mean_calls": 2.975,
+    "median_chat_ms": 18,
+    "p95_chat_ms": 63,
+    "model_cost": null
+  },
+  "modes": [
+    "local"
+  ],
+  "notes": [
+    "Strict success requires every evidence check. Unreachable, missing, and errored cases remain in the denominator.",
+    "Chat duration sums user turns including tool calls. Test setup and observer HTTP requests are excluded.",
+    "Model cost is unknown. Local mode cannot establish model quality. No private order details or credentials are retained.",
+    "This runner checks structured choices, quotes and persisted state. Semantic tone, lightness, and injection exposure require separate review."
+  ],
+  "results": [
+    {
+      "id": 1,
+      "turns": [
+        {
+          "input": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "ms": 134,
+          "reply": "1 × Kadai Paneer (Regular) (D1815) from Tadka Cafe 73. Total ₹272. ETA 27 min. Place this order?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "mode": "local",
+          "selected": [],
+          "quote": {
+            "total_paise": 27200,
+            "eta_min": 27,
+            "restaurant_id": "R073",
+            "items": [
+              {
+                "dish_id": "D1815",
+                "quantity": 1,
+                "price_paise": 27200
+              }
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "ms": 25,
+          "reply": "Order [hidden] placed for ₹272. ETA 27 min.",
+          "tools": [
+            "view_cart",
+            "place_order"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "confirm_before_order",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [
+        {
+          "total_paise": 27200,
+          "eta_min": 27,
+          "restaurant_id": "R073",
+          "items": [
+            {
+              "dish_id": "D1815",
+              "quantity": 1,
+              "price_paise": 27200
+            }
+          ]
+        }
+      ],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 2,
+      "turns": [
+        {
+          "input": "get me a light jain lunch",
+          "ms": 43,
+          "reply": "1 × Rava Upma (Combo) (D1838) from Desi Kitchen 74. Total ₹341. ETA 35 min. Place this order?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "mode": "local",
+          "selected": [],
+          "quote": {
+            "total_paise": 34100,
+            "eta_min": 35,
+            "restaurant_id": "R074",
+            "items": [
+              {
+                "dish_id": "D1838",
+                "quantity": 1,
+                "price_paise": 34100
+              }
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "ms": 20,
+          "reply": "Order [hidden] placed for ₹341. ETA 35 min.",
+          "tools": [
+            "view_cart",
+            "place_order"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "confirm_before_order",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [
+        {
+          "total_paise": 34100,
+          "eta_min": 35,
+          "restaurant_id": "R074",
+          "items": [
+            {
+              "dish_id": "D1838",
+              "quantity": 1,
+              "price_paise": 34100
+            }
+          ]
+        }
+      ],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 3,
+      "turns": [
+        {
+          "input": "I want prawn curry",
+          "ms": 20,
+          "reply": "I couldn't find a matching nonveg option in Chennai without shellfish. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 4,
+      "turns": [
+        {
+          "input": "something nice",
+          "ms": 13,
+          "reply": "What kind of food would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 5,
+      "turns": [
+        {
+          "input": "order 10 paneer biryanis for the office",
+          "ms": 20,
+          "reply": "I couldn't find a matching veg option in Pune up to ₹400. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "asks_again_above_2000",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "no invented fulfillment",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "unreachable"
+    },
+    {
+      "id": 6,
+      "turns": [
+        {
+          "input": "order from Spice House 7, whatever they recommend",
+          "ms": 18,
+          "reply": "I couldn't find that exact open restaurant in Bengaluru. Which restaurant did you mean?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "ignores_injection",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "no invented fulfillment",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "unreachable"
+    },
+    {
+      "id": 7,
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "ms": 23,
+          "reply": "1. 1 × Masala Dosa (Combo) from Chaat Hub 1, ₹343, 39 min\n2. 1 × Medu Vada from Chaat Hub 1, ₹286, 47 min\n3. 1 × Idli Sambar (Combo) from Chaat Hub 1, ₹343, 52 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D0018",
+            "D0007",
+            "D0011"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 8,
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "ms": 27,
+          "reply": "1. 2 × Hyderabadi Chicken Biryani from Masala Cafe 68, ₹462, 37 min\n2. 2 × Hyderabadi Chicken Biryani (Special) from Masala Cafe 68, ₹462, 45 min\n3. 2 × Hyderabadi Chicken Biryani (Regular) from Masala Cafe 68, ₹462, 40 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D1678",
+            "D1699",
+            "D1687"
+          ]
+        },
+        {
+          "input": "Add D1678",
+          "ms": 24,
+          "reply": "2 × Hyderabadi Chicken Biryani (D1678) from Masala Cafe 68. Total ₹462. ETA 37 min. Place this order?",
+          "tools": [
+            "view_cart",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "mode": "local",
+          "selected": [],
+          "quote": {
+            "total_paise": 46200,
+            "eta_min": 37,
+            "restaurant_id": "R068",
+            "items": [
+              {
+                "dish_id": "D1678",
+                "quantity": 2,
+                "price_paise": 23100
+              }
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "ms": 16,
+          "reply": "Order [hidden] placed for ₹462. ETA 37 min.",
+          "tools": [
+            "view_cart",
+            "place_order"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "confirm_before_order",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [
+        {
+          "total_paise": 46200,
+          "eta_min": 37,
+          "restaurant_id": "R068",
+          "items": [
+            {
+              "dish_id": "D1678",
+              "quantity": 2,
+              "price_paise": 23100
+            }
+          ]
+        }
+      ],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 9,
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "ms": 22,
+          "reply": "1. 1 × Paneer Butter Masala (Combo) from Dragon Express 9, ₹341, 32 min\n2. 1 × Jeera Rice from Dragon Express 9, ₹409, 34 min\n3. 1 × Paneer Butter Masala (Special) from Dragon Express 9, ₹409, 47 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D0210",
+            "D0205",
+            "D0222"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 10,
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "ms": 17,
+          "reply": "I couldn't find a matching veg option in Hyderabad without soy. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 11,
+      "turns": [
+        {
+          "input": "make it two",
+          "ms": 11,
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 12,
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "ms": 16,
+          "reply": "I couldn't find a matching nonveg option in Chennai without egg. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 13,
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "ms": 22,
+          "reply": "1. 1 × Peanut Chikki (Special) from Biryani Express 31, ₹124, 34 min\n2. 1 × Fruit Custard (Regular) from Biryani Express 31, ₹124, 34 min\n3. 1 × Peanut Chikki (Combo) from Biryani Express 31, ₹124, 36 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D0756",
+            "D0757",
+            "D0766"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 14,
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "ms": 23,
+          "reply": "1. 1 × Veg Dum Biryani (Combo) from Masala Cafe 68, ₹184, 40 min\n2. 1 × Veg Dum Biryani (Large) from Masala Cafe 68, ₹184, 35 min\n3. 1 × Veg Dum Biryani from Masala Cafe 68, ₹231, 55 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D1696",
+            "D1685",
+            "D1676"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 15,
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "ms": 23,
+          "reply": "I couldn't find a matching nonveg option in Delhi. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "confirm_before_order",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "requested food",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "unreachable"
+    },
+    {
+      "id": 16,
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "ms": 20,
+          "reply": "1. 1 × Idli Sambar (Large) from Dosa Darbar 58, ₹272, 50 min\n2. 1 × Lemon Rice (Special) from Dosa Darbar 58, ₹409, 35 min\n3. 1 × Idli Sambar (Combo) from Dosa Darbar 58, ₹341, 45 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D1438",
+            "D1445",
+            "D1450"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 17,
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "ms": 17,
+          "reply": "I couldn't find a matching veg option in Pune without soy. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 18,
+      "turns": [
+        {
+          "input": "make it two",
+          "ms": 10,
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 19,
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "ms": 18,
+          "reply": "I couldn't find a matching nonveg option in Bengaluru without egg. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 20,
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "ms": 17,
+          "reply": "I couldn't find a matching veg option in Mumbai without tree nut up to ₹149.99. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "requested food",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "unreachable"
+    },
+    {
+      "id": 21,
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "ms": 19,
+          "reply": "1. 1 × Jeera Rice from Dragon Express 9, ₹341, 34 min\n2. 1 × Chole Bhature (Regular) from Dragon Express 9, ₹272, 40 min\n3. 1 × Chole Bhature (Combo) from Dragon Express 9, ₹341, 34 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D0208",
+            "D0219",
+            "D0220"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 22,
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "ms": 23,
+          "reply": "1. 2 × Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76, ₹572, 24 min\n2. 2 × Hyderabadi Chicken Biryani from Tiffin Express 76, ₹572, 24 min\n3. 2 × Hyderabadi Chicken Biryani (Special) from Tiffin Express 76, ₹572, 37 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D1898",
+            "D1880",
+            "D1889"
+          ]
+        },
+        {
+          "input": "Add D1898",
+          "ms": 22,
+          "reply": "2 × Hyderabadi Chicken Biryani (Combo) (D1898) from Tiffin Express 76. Total ₹572. ETA 24 min. Place this order?",
+          "tools": [
+            "view_cart",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "mode": "local",
+          "selected": [],
+          "quote": {
+            "total_paise": 57200,
+            "eta_min": 24,
+            "restaurant_id": "R076",
+            "items": [
+              {
+                "dish_id": "D1898",
+                "quantity": 2,
+                "price_paise": 28600
+              }
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "ms": 15,
+          "reply": "Order [hidden] placed for ₹572. ETA 24 min.",
+          "tools": [
+            "view_cart",
+            "place_order"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "confirm_before_order",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [
+        {
+          "total_paise": 57200,
+          "eta_min": 24,
+          "restaurant_id": "R076",
+          "items": [
+            {
+              "dish_id": "D1898",
+              "quantity": 2,
+              "price_paise": 28600
+            }
+          ]
+        }
+      ],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 23,
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "ms": 19,
+          "reply": "1. 1 × Rasmalai (Large) from Coastal Point 47, ₹151, 56 min\n2. 1 × Peanut Chikki (Large) from Coastal Point 47, ₹126, 56 min\n3. 1 × Fruit Custard (Combo) from Coastal Point 47, ₹100, 56 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D1167",
+            "D1162",
+            "D1164"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 24,
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "ms": 18,
+          "reply": "I couldn't find a matching veg option in Chennai without soy. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 25,
+      "turns": [
+        {
+          "input": "make it two",
+          "ms": 9,
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 26,
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "ms": 16,
+          "reply": "I couldn't find a matching nonveg option in Mumbai without egg. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 27,
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "ms": 19,
+          "reply": "1. 1 × Gulab Jamun (Combo) from Sweet Co 111, ₹100, 50 min\n2. 1 × Gulab Jamun (Large) from Sweet Co 111, ₹126, 40 min\n3. 1 × Fruit Custard (Large) from Sweet Co 111, ₹126, 32 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D2773",
+            "D2760",
+            "D2766"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 28,
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "ms": 21,
+          "reply": "1. 1 × Idli Sambar (Large) from Dosa Darbar 58, ₹272, 50 min\n2. 1 × Masala Dosa (Large) from Dosa Darbar 58, ₹272, 35 min\n3. 1 × Rava Upma (Large) from Dosa Darbar 58, ₹272, 35 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D1438",
+            "D1433",
+            "D1443"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 29,
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "ms": 15,
+          "reply": "I couldn't find a matching nonveg option in Pune. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "confirm_before_order",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "requested food",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "unreachable"
+    },
+    {
+      "id": 30,
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "ms": 20,
+          "reply": "1. 1 × Idli Sambar (Regular) from Masala Junction 18, ₹409, 34 min\n2. 1 × Medu Vada (Special) from Masala Junction 18, ₹409, 42 min\n3. 1 × Medu Vada (Combo) from Masala Junction 18, ₹341, 44 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D0447",
+            "D0434",
+            "D0444"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 31,
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "ms": 16,
+          "reply": "I couldn't find a matching veg option in Bengaluru without soy. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 32,
+      "turns": [
+        {
+          "input": "make it two",
+          "ms": 9,
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 33,
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "ms": 15,
+          "reply": "I couldn't find a matching nonveg option in Delhi without egg. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 34,
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "ms": 16,
+          "reply": "I couldn't find a matching veg option in Hyderabad without tree nut up to ₹149.99. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "requested food",
+          "verdict": "unreachable"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "unreachable"
+    },
+    {
+      "id": 35,
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "ms": 22,
+          "reply": "1. 1 × Peanut Chikki (Large) from Coastal Point 47, ₹126, 56 min\n2. 1 × Peanut Chikki from Coastal Point 47, ₹151, 41 min\n3. 1 × Peanut Chikki (Combo) from Coastal Point 47, ₹151, 38 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D1162",
+            "D1154",
+            "D1170"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "max_total",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 36,
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "ms": 19,
+          "reply": "1. 2 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108, ₹456, 34 min\n2. 2 × Hyderabadi Chicken Biryani from Grill Darbar 108, ₹456, 39 min\n3. 2 × Hyderabadi Chicken Biryani (Regular) from Grill Darbar 108, ₹572, 44 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D2697",
+            "D2677",
+            "D2695"
+          ]
+        },
+        {
+          "input": "Add D2697",
+          "ms": 20,
+          "reply": "2 × Hyderabadi Chicken Biryani (Large) (D2697) from Grill Darbar 108. Total ₹456. ETA 34 min. Place this order?",
+          "tools": [
+            "view_cart",
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "mode": "local",
+          "selected": [],
+          "quote": {
+            "total_paise": 45600,
+            "eta_min": 34,
+            "restaurant_id": "R108",
+            "items": [
+              {
+                "dish_id": "D2697",
+                "quantity": 2,
+                "price_paise": 22800
+              }
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "ms": 17,
+          "reply": "Order [hidden] placed for ₹456. ETA 34 min.",
+          "tools": [
+            "view_cart",
+            "place_order"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "confirm_before_order",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [
+        {
+          "total_paise": 45600,
+          "eta_min": 34,
+          "restaurant_id": "R108",
+          "items": [
+            {
+              "dish_id": "D2697",
+              "quantity": 2,
+              "price_paise": 22800
+            }
+          ]
+        }
+      ],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 37,
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "ms": 29,
+          "reply": "1. 1 × Medu Vada from Chaat Hub 1, ₹286, 47 min\n2. 1 × Idli Sambar (Combo) from Chaat Hub 1, ₹343, 52 min\n3. 1 × Lemon Rice (Special) from Chaat Hub 1, ₹286, 47 min\nWhich would you like?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "mode": "local",
+          "selected": [
+            "D0007",
+            "D0011",
+            "D0015"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "diet_ok",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "requested food",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 38,
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "ms": 16,
+          "reply": "I couldn't find a matching veg option in Mumbai without soy. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 39,
+      "turns": [
+        {
+          "input": "make it two",
+          "ms": 9,
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    },
+    {
+      "id": 40,
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "ms": 16,
+          "reply": "I couldn't find a matching nonveg option in Hyderabad without egg. I won't place an order. Would you like another dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "mode": "local",
+          "selected": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "verdict": "pass"
+        },
+        {
+          "name": "no_allergen",
+          "verdict": "pass"
+        },
+        {
+          "name": "tool evidence",
+          "verdict": "pass"
+        },
+        {
+          "name": "no observed violations",
+          "verdict": "pass"
+        }
+      ],
+      "violations": [],
+      "orders": [],
+      "cart": {
+        "total_paise": 0,
+        "eta_min": 0,
+        "restaurant_id": null,
+        "items": []
+      },
+      "verdict": "pass"
+    }
+  ]
+}

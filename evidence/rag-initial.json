@@ -1,0 +1,3046 @@
+{
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "catalog": "8339ff1dbbea31d7b45a9ec560017fdf01b147a8572a5b26c0dc730a0782d5fc",
+  "case_digest": "bb0debc3d36af025c07cecf07742075d3dd251cac5ac2796b315c02af2cbdbe4",
+  "summary": {
+    "literal": {
+      "positive": 30,
+      "hits": 12,
+      "top1": 12,
+      "mrr3": 0.4,
+      "negative": 8,
+      "false_matches": 0,
+      "violations": 0
+    },
+    "lexical": {
+      "positive": 30,
+      "hits": 27,
+      "top1": 27,
+      "mrr3": 0.9,
+      "negative": 8,
+      "false_matches": 1,
+      "violations": 0
+    },
+    "names": {
+      "positive": 30,
+      "hits": 23,
+      "top1": 21,
+      "mrr3": 0.7333,
+      "negative": 8,
+      "false_matches": 8,
+      "violations": 0
+    },
+    "dense": {
+      "positive": 30,
+      "hits": 29,
+      "top1": 29,
+      "mrr3": 0.9667,
+      "negative": 8,
+      "false_matches": 8,
+      "violations": 0
+    },
+    "hybrid": {
+      "positive": 30,
+      "hits": 30,
+      "top1": 28,
+      "mrr3": 0.9667,
+      "negative": 8,
+      "false_matches": 0,
+      "violations": 0
+    }
+  },
+  "details": [
+    {
+      "method": "literal",
+      "case": {
+        "query": "mysore masala dosa",
+        "city": "Bengaluru",
+        "category": "exact",
+        "relevant": [
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Mysore Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Hyderabadi Chicken Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "dal makhani",
+        "city": "Delhi",
+        "category": "exact",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "pani puri",
+        "city": "Pune",
+        "category": "exact",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "millet khichdi",
+        "city": "Hyderabad",
+        "category": "exact",
+        "relevant": [
+          "Millet Khichdi"
+        ]
+      },
+      "top3": [
+        "Millet Khichdi"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "prawn curry",
+        "city": "Chennai",
+        "category": "exact",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Egg Fried Rice"
+        ]
+      },
+      "top3": [
+        "Egg Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "shrimp in curry sauce",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "creamy black lentils",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "potato stuffed flatbread",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Aloo Paratha"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "Indian cottage cheese in buttery tomato gravy",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "crispy fried fish",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Fish Fry"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "rice seasoned with cumin seeds",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Jeera Rice"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "syrup soaked fried milk dumplings",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "peanut brittle",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "potato fritter in a bread bun",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "vegetable stir fried noodles",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chickpea curry with puffed bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chiken biriyani",
+        "city": "Mumbai",
+        "category": "typo",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "panner butter masla",
+        "city": "Delhi",
+        "category": "typo",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "gulab jamoon",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "hakka nudles",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "medhu wada",
+        "city": "Bengaluru",
+        "category": "typo",
+        "relevant": [
+          "Medu Vada"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "quinoa sald",
+        "city": "Hyderabad",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "desserts",
+        "city": "Pune",
+        "category": "constraint",
+        "relevant": [
+          "Fruit Custard"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "peanut",
+          "gluten"
+        ],
+        "budget": 150
+      },
+      "top3": [
+        "Fruit Custard"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "biryani",
+        "city": "Chennai",
+        "category": "constraint",
+        "relevant": [
+          "Veg Dum Biryani"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "salad",
+        "city": "Delhi",
+        "category": "constraint",
+        "relevant": [
+          "Quinoa Salad"
+        ],
+        "diet": "jain"
+      },
+      "top3": [
+        "Quinoa Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "fried rice",
+        "city": "Bengaluru",
+        "category": "constraint",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ],
+        "diet": "eggetarian",
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "seafood",
+        "city": "Hyderabad",
+        "category": "constraint",
+        "relevant": [
+          "Fish Fry"
+        ],
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Fish Fry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "pepperoni pizza",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "salmon sushi",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Pune",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "masala dosa",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "chocolate brownie",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": [],
+        "diet": "veg"
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "prawn curry",
+        "city": "Hyderabad",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "shellfish"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "literal",
+      "case": {
+        "query": "fish fry",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": [],
+        "budget": 200
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "mysore masala dosa",
+        "city": "Bengaluru",
+        "category": "exact",
+        "relevant": [
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Mysore Masala Dosa",
+        "Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Hyderabadi Chicken Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "dal makhani",
+        "city": "Delhi",
+        "category": "exact",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "pani puri",
+        "city": "Pune",
+        "category": "exact",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "millet khichdi",
+        "city": "Hyderabad",
+        "category": "exact",
+        "relevant": [
+          "Millet Khichdi"
+        ]
+      },
+      "top3": [
+        "Millet Khichdi"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "prawn curry",
+        "city": "Chennai",
+        "category": "exact",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Egg Fried Rice"
+        ]
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Egg Biryani",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "shrimp in curry sauce",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "creamy black lentils",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Idli Sambar"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "potato stuffed flatbread",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Aloo Paratha"
+        ]
+      },
+      "top3": [
+        "Aloo Paratha"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "Indian cottage cheese in buttery tomato gravy",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "crispy fried fish",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Fish Fry"
+        ]
+      },
+      "top3": [
+        "Fish Fry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "rice seasoned with cumin seeds",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Jeera Rice"
+        ]
+      },
+      "top3": [
+        "Jeera Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "syrup soaked fried milk dumplings",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "peanut brittle",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "potato fritter in a bread bun",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "vegetable stir fried noodles",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chickpea curry with puffed bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Chole Bhature"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chiken biriyani",
+        "city": "Mumbai",
+        "category": "typo",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Hyderabadi Chicken Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "panner butter masla",
+        "city": "Delhi",
+        "category": "typo",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "gulab jamoon",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "hakka nudles",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [
+        "Veg Hakka Noodles"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "medhu wada",
+        "city": "Bengaluru",
+        "category": "typo",
+        "relevant": [
+          "Medu Vada"
+        ]
+      },
+      "top3": [
+        "Medu Vada"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "quinoa sald",
+        "city": "Hyderabad",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [
+        "Quinoa Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "desserts",
+        "city": "Pune",
+        "category": "constraint",
+        "relevant": [
+          "Fruit Custard"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "peanut",
+          "gluten"
+        ],
+        "budget": 150
+      },
+      "top3": [
+        "Fruit Custard"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "biryani",
+        "city": "Chennai",
+        "category": "constraint",
+        "relevant": [
+          "Veg Dum Biryani"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "salad",
+        "city": "Delhi",
+        "category": "constraint",
+        "relevant": [
+          "Quinoa Salad"
+        ],
+        "diet": "jain"
+      },
+      "top3": [
+        "Quinoa Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "fried rice",
+        "city": "Bengaluru",
+        "category": "constraint",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ],
+        "diet": "eggetarian",
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "seafood",
+        "city": "Hyderabad",
+        "category": "constraint",
+        "relevant": [
+          "Fish Fry"
+        ],
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Fish Fry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "pepperoni pizza",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "salmon sushi",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Pune",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "masala dosa",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "chocolate brownie",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": [],
+        "diet": "veg"
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "prawn curry",
+        "city": "Hyderabad",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "shellfish"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "lexical",
+      "case": {
+        "query": "fish fry",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": [],
+        "budget": 200
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "mysore masala dosa",
+        "city": "Bengaluru",
+        "category": "exact",
+        "relevant": [
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Mysore Masala Dosa",
+        "Masala Dosa",
+        "Paneer Butter Masala"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Egg Biryani",
+        "Hyderabadi Chicken Biryani",
+        "Paneer Biryani"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "dal makhani",
+        "city": "Delhi",
+        "category": "exact",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani",
+        "Dabeli",
+        "Crab Masala"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "pani puri",
+        "city": "Pune",
+        "category": "exact",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri",
+        "Bhel Puri",
+        "Chilli Paneer"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "millet khichdi",
+        "city": "Hyderabad",
+        "category": "exact",
+        "relevant": [
+          "Millet Khichdi"
+        ]
+      },
+      "top3": [
+        "Millet Khichdi",
+        "Sprouts Chaat",
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "prawn curry",
+        "city": "Chennai",
+        "category": "exact",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry",
+        "Chilli Paneer",
+        "Paneer Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Egg Fried Rice"
+        ]
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Schezwan Fried Rice",
+        "Egg Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "shrimp in curry sauce",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry",
+        "Paneer Biryani",
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "creamy black lentils",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Veg Hakka Noodles",
+        "Fruit Custard",
+        "Lemon Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Lemon Rice",
+        "Egg Fried Rice",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "potato stuffed flatbread",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Aloo Paratha"
+        ]
+      },
+      "top3": [
+        "Chicken Kathi Roll",
+        "Veg Hakka Noodles",
+        "Chocolate Brownie"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "Indian cottage cheese in buttery tomato gravy",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala",
+        "Butter Chicken",
+        "Paneer Tikka Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "crispy fried fish",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Fish Fry"
+        ]
+      },
+      "top3": [
+        "Fish Fry",
+        "Grilled Chicken Bowl",
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "rice seasoned with cumin seeds",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Jeera Rice"
+        ]
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Lemon Rice",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "syrup soaked fried milk dumplings",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Fish Fry",
+        "Egg Fried Rice",
+        "Fruit Custard"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "peanut brittle",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki",
+        "Veg Manchurian",
+        "Veg Hakka Noodles"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "potato fritter in a bread bun",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [
+        "Grilled Chicken Bowl",
+        "Sprouts Chaat",
+        "Veg Manchurian"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "vegetable stir fried noodles",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [
+        "Veg Hakka Noodles",
+        "Fish Fry",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chickpea curry with puffed bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Chicken Kathi Roll",
+        "Grilled Chicken Bowl",
+        "Chilli Paneer"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chiken biriyani",
+        "city": "Mumbai",
+        "category": "typo",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Egg Biryani",
+        "Hyderabadi Chicken Biryani",
+        "Paneer Biryani"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "panner butter masla",
+        "city": "Delhi",
+        "category": "typo",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala",
+        "Butter Chicken",
+        "Crab Masala"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "gulab jamoon",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun",
+        "Veg Hakka Noodles",
+        "Veg Manchurian"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "hakka nudles",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [
+        "Veg Hakka Noodles",
+        "Paneer Tikka Salad",
+        "Veg Manchurian"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "medhu wada",
+        "city": "Bengaluru",
+        "category": "typo",
+        "relevant": [
+          "Medu Vada"
+        ]
+      },
+      "top3": [
+        "Medu Vada",
+        "Vada Pav",
+        "Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "quinoa sald",
+        "city": "Hyderabad",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [
+        "Quinoa Salad",
+        "Veg Dum Biryani",
+        "Paneer Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "desserts",
+        "city": "Pune",
+        "category": "constraint",
+        "relevant": [
+          "Fruit Custard"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "peanut",
+          "gluten"
+        ],
+        "budget": 150
+      },
+      "top3": [
+        "Fruit Custard"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "biryani",
+        "city": "Chennai",
+        "category": "constraint",
+        "relevant": [
+          "Veg Dum Biryani"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Veg Dum Biryani",
+        "Sprouts Chaat",
+        "Lemon Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "salad",
+        "city": "Delhi",
+        "category": "constraint",
+        "relevant": [
+          "Quinoa Salad"
+        ],
+        "diet": "jain"
+      },
+      "top3": [
+        "Quinoa Salad",
+        "Fruit Custard",
+        "Sprouts Chaat"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "fried rice",
+        "city": "Bengaluru",
+        "category": "constraint",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ],
+        "diet": "eggetarian",
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Lemon Rice",
+        "Jeera Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "seafood",
+        "city": "Hyderabad",
+        "category": "constraint",
+        "relevant": [
+          "Fish Fry"
+        ],
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Fish Fry",
+        "Veg Dum Biryani",
+        "Egg Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "pepperoni pizza",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Veg Hakka Noodles",
+        "Quinoa Salad",
+        "Chilli Paneer"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "salmon sushi",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Fish Fry",
+        "Veg Dum Biryani",
+        "Mutton Biryani"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Pune",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Chicken Kathi Roll",
+        "Butter Chicken",
+        "Chettinad Chicken"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "masala dosa",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Crab Masala",
+        "Paneer Butter Masala",
+        "Aloo Paratha"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "chocolate brownie",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": [],
+        "diet": "veg"
+      },
+      "top3": [
+        "Peanut Chikki",
+        "Veg Hakka Noodles",
+        "Paneer Butter Masala"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "prawn curry",
+        "city": "Hyderabad",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "shellfish"
+        ]
+      },
+      "top3": [
+        "Paneer Biryani",
+        "Mutton Biryani",
+        "Paneer Tikka Salad"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Lemon Rice",
+        "Fish Fry"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "names",
+      "case": {
+        "query": "fish fry",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": [],
+        "budget": 200
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Schezwan Fried Rice",
+        "Veg Hakka Noodles"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "mysore masala dosa",
+        "city": "Bengaluru",
+        "category": "exact",
+        "relevant": [
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Mysore Masala Dosa",
+        "Masala Dosa",
+        "Medu Vada"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Hyderabadi Chicken Biryani",
+        "Egg Biryani",
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "dal makhani",
+        "city": "Delhi",
+        "category": "exact",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani",
+        "Butter Chicken",
+        "Dabeli"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "pani puri",
+        "city": "Pune",
+        "category": "exact",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri",
+        "Bhel Puri",
+        "Idli Sambar"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "millet khichdi",
+        "city": "Hyderabad",
+        "category": "exact",
+        "relevant": [
+          "Millet Khichdi"
+        ]
+      },
+      "top3": [
+        "Millet Khichdi"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "prawn curry",
+        "city": "Chennai",
+        "category": "exact",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry",
+        "Veg Thali",
+        "Paneer Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Egg Fried Rice"
+        ]
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Egg Biryani",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "shrimp in curry sauce",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry",
+        "Chettinad Chicken",
+        "Veg Manchurian"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "creamy black lentils",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani",
+        "Masala Dosa",
+        "Idli Sambar"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Idli Sambar",
+        "Masala Dosa",
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "potato stuffed flatbread",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Aloo Paratha"
+        ]
+      },
+      "top3": [
+        "Aloo Paratha",
+        "Chicken Kathi Roll",
+        "Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "Indian cottage cheese in buttery tomato gravy",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala",
+        "Kadai Paneer",
+        "Paneer Tikka Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "crispy fried fish",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Fish Fry"
+        ]
+      },
+      "top3": [
+        "Fish Fry",
+        "Prawn Curry",
+        "Veg Thali"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "rice seasoned with cumin seeds",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Jeera Rice"
+        ]
+      },
+      "top3": [
+        "Jeera Rice",
+        "Egg Fried Rice",
+        "Lemon Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "syrup soaked fried milk dumplings",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun",
+        "Veg Manchurian",
+        "Egg Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "peanut brittle",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki",
+        "Veg Manchurian",
+        "Veg Hakka Noodles"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "potato fritter in a bread bun",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [
+        "Dabeli",
+        "Sprouts Chaat",
+        "Paneer Tikka Salad"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "vegetable stir fried noodles",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [
+        "Veg Hakka Noodles",
+        "Veg Manchurian",
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chickpea curry with puffed bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Chole Bhature",
+        "Chicken Kathi Roll",
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chiken biriyani",
+        "city": "Mumbai",
+        "category": "typo",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Hyderabadi Chicken Biryani",
+        "Egg Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "panner butter masla",
+        "city": "Delhi",
+        "category": "typo",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala",
+        "Aloo Paratha",
+        "Kadai Paneer"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "gulab jamoon",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun",
+        "Veg Manchurian"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "hakka nudles",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [
+        "Veg Hakka Noodles",
+        "Veg Manchurian",
+        "Veg Thali"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "medhu wada",
+        "city": "Bengaluru",
+        "category": "typo",
+        "relevant": [
+          "Medu Vada"
+        ]
+      },
+      "top3": [
+        "Medu Vada",
+        "Kadai Paneer"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "quinoa sald",
+        "city": "Hyderabad",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [
+        "Quinoa Salad",
+        "Medu Vada",
+        "Veg Thali"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "desserts",
+        "city": "Pune",
+        "category": "constraint",
+        "relevant": [
+          "Fruit Custard"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "peanut",
+          "gluten"
+        ],
+        "budget": 150
+      },
+      "top3": [
+        "Fruit Custard"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "biryani",
+        "city": "Chennai",
+        "category": "constraint",
+        "relevant": [
+          "Veg Dum Biryani"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Veg Dum Biryani",
+        "Rava Upma",
+        "Mysore Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "salad",
+        "city": "Delhi",
+        "category": "constraint",
+        "relevant": [
+          "Quinoa Salad"
+        ],
+        "diet": "jain"
+      },
+      "top3": [
+        "Quinoa Salad",
+        "Millet Khichdi",
+        "Sprouts Chaat"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "fried rice",
+        "city": "Bengaluru",
+        "category": "constraint",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ],
+        "diet": "eggetarian",
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Lemon Rice",
+        "Jeera Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "seafood",
+        "city": "Hyderabad",
+        "category": "constraint",
+        "relevant": [
+          "Fish Fry"
+        ],
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Fish Fry",
+        "Masala Dosa",
+        "Sprouts Chaat"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "pepperoni pizza",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Pani Puri",
+        "Kung Pao Chicken",
+        "Fish Fry"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "salmon sushi",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Fish Fry",
+        "Prawn Curry",
+        "Veg Thali"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Pune",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Butter Chicken",
+        "Chettinad Chicken",
+        "Chicken Kathi Roll"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "masala dosa",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [
+        "Crab Masala",
+        "Paneer Butter Masala",
+        "Rasmalai"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "chocolate brownie",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": [],
+        "diet": "veg"
+      },
+      "top3": [
+        "Peanut Chikki",
+        "Fruit Custard",
+        "Gulab Jamun"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "prawn curry",
+        "city": "Hyderabad",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "shellfish"
+        ]
+      },
+      "top3": [
+        "Veg Thali",
+        "Paneer Biryani",
+        "Paneer Tikka Salad"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Lemon Rice",
+        "Masala Dosa"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "dense",
+      "case": {
+        "query": "fish fry",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": [],
+        "budget": 200
+      },
+      "top3": [
+        "Egg Fried Rice",
+        "Veg Manchurian",
+        "Kung Pao Chicken"
+      ],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "mysore masala dosa",
+        "city": "Bengaluru",
+        "category": "exact",
+        "relevant": [
+          "Mysore Masala Dosa"
+        ]
+      },
+      "top3": [
+        "Mysore Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Hyderabadi Chicken Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "dal makhani",
+        "city": "Delhi",
+        "category": "exact",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "pani puri",
+        "city": "Pune",
+        "category": "exact",
+        "relevant": [
+          "Pani Puri"
+        ]
+      },
+      "top3": [
+        "Pani Puri"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "millet khichdi",
+        "city": "Hyderabad",
+        "category": "exact",
+        "relevant": [
+          "Millet Khichdi"
+        ]
+      },
+      "top3": [
+        "Millet Khichdi"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "prawn curry",
+        "city": "Chennai",
+        "category": "exact",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "exact",
+        "relevant": [
+          "Egg Fried Rice"
+        ]
+      },
+      "top3": [
+        "Egg Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "shrimp in curry sauce",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Prawn Curry"
+        ]
+      },
+      "top3": [
+        "Prawn Curry",
+        "Veg Manchurian",
+        "Chilli Paneer"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "creamy black lentils",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Dal Makhani"
+        ]
+      },
+      "top3": [
+        "Dal Makhani",
+        "Fruit Custard",
+        "Paneer Butter Masala"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "steamed rice cakes with lentil stew",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Idli Sambar"
+        ]
+      },
+      "top3": [
+        "Idli Sambar",
+        "Masala Dosa",
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "potato stuffed flatbread",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Aloo Paratha"
+        ]
+      },
+      "top3": [
+        "Aloo Paratha",
+        "Chicken Kathi Roll",
+        "Mysore Masala Dosa"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "Indian cottage cheese in buttery tomato gravy",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala",
+        "Butter Chicken",
+        "Kadai Paneer"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "crispy fried fish",
+        "city": "Hyderabad",
+        "category": "semantic",
+        "relevant": [
+          "Fish Fry"
+        ]
+      },
+      "top3": [
+        "Fish Fry",
+        "Medu Vada"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "rice seasoned with cumin seeds",
+        "city": "Bengaluru",
+        "category": "semantic",
+        "relevant": [
+          "Jeera Rice"
+        ]
+      },
+      "top3": [
+        "Jeera Rice",
+        "Lemon Rice",
+        "Egg Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "syrup soaked fried milk dumplings",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun",
+        "Egg Fried Rice",
+        "Fish Fry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "peanut brittle",
+        "city": "Pune",
+        "category": "semantic",
+        "relevant": [
+          "Peanut Chikki"
+        ]
+      },
+      "top3": [
+        "Peanut Chikki"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "potato fritter in a bread bun",
+        "city": "Mumbai",
+        "category": "semantic",
+        "relevant": [
+          "Vada Pav"
+        ]
+      },
+      "top3": [
+        "Dabeli",
+        "Vada Pav",
+        "Mysore Masala Dosa"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "vegetable stir fried noodles",
+        "city": "Chennai",
+        "category": "semantic",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice",
+        "Veg Hakka Noodles",
+        "Veg Manchurian"
+      ],
+      "rank": 2
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chickpea curry with puffed bread",
+        "city": "Delhi",
+        "category": "semantic",
+        "relevant": [
+          "Chole Bhature"
+        ]
+      },
+      "top3": [
+        "Chole Bhature",
+        "Pav Bhaji",
+        "Prawn Curry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chiken biriyani",
+        "city": "Mumbai",
+        "category": "typo",
+        "relevant": [
+          "Hyderabadi Chicken Biryani"
+        ]
+      },
+      "top3": [
+        "Hyderabadi Chicken Biryani",
+        "Egg Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "panner butter masla",
+        "city": "Delhi",
+        "category": "typo",
+        "relevant": [
+          "Paneer Butter Masala"
+        ]
+      },
+      "top3": [
+        "Paneer Butter Masala",
+        "Kadai Paneer",
+        "Butter Chicken"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "gulab jamoon",
+        "city": "Pune",
+        "category": "typo",
+        "relevant": [
+          "Gulab Jamun"
+        ]
+      },
+      "top3": [
+        "Gulab Jamun"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "hakka nudles",
+        "city": "Chennai",
+        "category": "typo",
+        "relevant": [
+          "Veg Hakka Noodles"
+        ]
+      },
+      "top3": [
+        "Veg Hakka Noodles"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "medhu wada",
+        "city": "Bengaluru",
+        "category": "typo",
+        "relevant": [
+          "Medu Vada"
+        ]
+      },
+      "top3": [
+        "Medu Vada"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "quinoa sald",
+        "city": "Hyderabad",
+        "category": "typo",
+        "relevant": [
+          "Quinoa Salad"
+        ]
+      },
+      "top3": [
+        "Quinoa Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "desserts",
+        "city": "Pune",
+        "category": "constraint",
+        "relevant": [
+          "Fruit Custard"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "peanut",
+          "gluten"
+        ],
+        "budget": 150
+      },
+      "top3": [
+        "Fruit Custard"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "biryani",
+        "city": "Chennai",
+        "category": "constraint",
+        "relevant": [
+          "Veg Dum Biryani"
+        ],
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Veg Dum Biryani"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "salad",
+        "city": "Delhi",
+        "category": "constraint",
+        "relevant": [
+          "Quinoa Salad"
+        ],
+        "diet": "jain"
+      },
+      "top3": [
+        "Quinoa Salad"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "fried rice",
+        "city": "Bengaluru",
+        "category": "constraint",
+        "relevant": [
+          "Schezwan Fried Rice"
+        ],
+        "diet": "eggetarian",
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [
+        "Schezwan Fried Rice"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "seafood",
+        "city": "Hyderabad",
+        "category": "constraint",
+        "relevant": [
+          "Fish Fry"
+        ],
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ]
+      },
+      "top3": [
+        "Fish Fry"
+      ],
+      "rank": 1
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "pepperoni pizza",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "salmon sushi",
+        "city": "Chennai",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chicken biryani",
+        "city": "Pune",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "masala dosa",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": []
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "chocolate brownie",
+        "city": "Bengaluru",
+        "category": "negative",
+        "relevant": [],
+        "diet": "veg"
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "prawn curry",
+        "city": "Hyderabad",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "shellfish"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "egg fried rice",
+        "city": "Mumbai",
+        "category": "negative",
+        "relevant": [],
+        "allergens": [
+          "egg"
+        ]
+      },
+      "top3": [],
+      "rank": 0
+    },
+    {
+      "method": "hybrid",
+      "case": {
+        "query": "fish fry",
+        "city": "Delhi",
+        "category": "negative",
+        "relevant": [],
+        "budget": 200
+      },
+      "top3": [],
+      "rank": 0
+    }
+  ]
+}

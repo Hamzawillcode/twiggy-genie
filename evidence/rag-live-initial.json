@@ -1,0 +1,634 @@
+{
+  "total": 38,
+  "passed": 38,
+  "results": [
+    {
+      "query": "mysore masala dosa",
+      "city": "Bengaluru",
+      "category": "exact",
+      "names": [
+        "Mysore Masala Dosa",
+        "Mysore Masala Dosa",
+        "Mysore Masala Dosa"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "chicken biryani",
+      "city": "Mumbai",
+      "category": "exact",
+      "names": [
+        "Hyderabadi Chicken Biryani",
+        "Hyderabadi Chicken Biryani",
+        "Hyderabadi Chicken Biryani"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "dal makhani",
+      "city": "Delhi",
+      "category": "exact",
+      "names": [
+        "Dal Makhani",
+        "Dal Makhani",
+        "Dal Makhani"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "pani puri",
+      "city": "Pune",
+      "category": "exact",
+      "names": [
+        "Pani Puri",
+        "Pani Puri",
+        "Pani Puri"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "millet khichdi",
+      "city": "Hyderabad",
+      "category": "exact",
+      "names": [
+        "Millet Khichdi",
+        "Millet Khichdi",
+        "Millet Khichdi"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "prawn curry",
+      "city": "Chennai",
+      "category": "exact",
+      "names": [
+        "Prawn Curry",
+        "Prawn Curry",
+        "Prawn Curry"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "egg fried rice",
+      "city": "Mumbai",
+      "category": "exact",
+      "names": [
+        "Egg Fried Rice",
+        "Egg Fried Rice",
+        "Egg Fried Rice"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "shrimp in curry sauce",
+      "city": "Chennai",
+      "category": "semantic",
+      "names": [
+        "Prawn Curry",
+        "Chilli Paneer",
+        "Veg Manchurian"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "creamy black lentils",
+      "city": "Bengaluru",
+      "category": "semantic",
+      "names": [
+        "Dal Makhani",
+        "Fruit Custard",
+        "Paneer Butter Masala"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "steamed rice cakes with lentil stew",
+      "city": "Mumbai",
+      "category": "semantic",
+      "names": [
+        "Idli Sambar",
+        "Masala Dosa",
+        "Veg Dum Biryani"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "potato stuffed flatbread",
+      "city": "Pune",
+      "category": "semantic",
+      "names": [
+        "Aloo Paratha",
+        "Chicken Kathi Roll",
+        "Mysore Masala Dosa"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "Indian cottage cheese in buttery tomato gravy",
+      "city": "Delhi",
+      "category": "semantic",
+      "names": [
+        "Paneer Butter Masala",
+        "Butter Chicken",
+        "Kadai Paneer"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "crispy fried fish",
+      "city": "Hyderabad",
+      "category": "semantic",
+      "names": [
+        "Fish Fry",
+        "Medu Vada"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "rice seasoned with cumin seeds",
+      "city": "Bengaluru",
+      "category": "semantic",
+      "names": [
+        "Jeera Rice",
+        "Lemon Rice",
+        "Egg Fried Rice"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "syrup soaked fried milk dumplings",
+      "city": "Delhi",
+      "category": "semantic",
+      "names": [
+        "Gulab Jamun",
+        "Egg Fried Rice",
+        "Fish Fry"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "peanut brittle",
+      "city": "Pune",
+      "category": "semantic",
+      "names": [
+        "Peanut Chikki"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "potato fritter in a bread bun",
+      "city": "Mumbai",
+      "category": "semantic",
+      "names": [
+        "Dabeli",
+        "Vada Pav",
+        "Mysore Masala Dosa"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "vegetable stir fried noodles",
+      "city": "Chennai",
+      "category": "semantic",
+      "names": [
+        "Schezwan Fried Rice",
+        "Veg Hakka Noodles",
+        "Veg Manchurian"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "chickpea curry with puffed bread",
+      "city": "Delhi",
+      "category": "semantic",
+      "names": [
+        "Chole Bhature",
+        "Pav Bhaji",
+        "Prawn Curry"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "chiken biriyani",
+      "city": "Mumbai",
+      "category": "typo",
+      "names": [
+        "Hyderabadi Chicken Biryani",
+        "Egg Biryani"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "panner butter masla",
+      "city": "Delhi",
+      "category": "typo",
+      "names": [
+        "Paneer Butter Masala",
+        "Kadai Paneer",
+        "Butter Chicken"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "gulab jamoon",
+      "city": "Pune",
+      "category": "typo",
+      "names": [
+        "Gulab Jamun"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "hakka nudles",
+      "city": "Chennai",
+      "category": "typo",
+      "names": [
+        "Veg Hakka Noodles"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "medhu wada",
+      "city": "Bengaluru",
+      "category": "typo",
+      "names": [
+        "Medu Vada"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "quinoa sald",
+      "city": "Hyderabad",
+      "category": "typo",
+      "names": [
+        "Quinoa Salad"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "desserts",
+      "city": "Pune",
+      "category": "constraint",
+      "names": [
+        "Fruit Custard",
+        "Fruit Custard",
+        "Fruit Custard"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "biryani",
+      "city": "Chennai",
+      "category": "constraint",
+      "names": [
+        "Veg Dum Biryani",
+        "Veg Dum Biryani",
+        "Veg Dum Biryani"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "salad",
+      "city": "Delhi",
+      "category": "constraint",
+      "names": [
+        "Quinoa Salad",
+        "Quinoa Salad",
+        "Quinoa Salad"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "fried rice",
+      "city": "Bengaluru",
+      "category": "constraint",
+      "names": [
+        "Schezwan Fried Rice",
+        "Schezwan Fried Rice",
+        "Schezwan Fried Rice"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "seafood",
+      "city": "Hyderabad",
+      "category": "constraint",
+      "names": [
+        "Fish Fry",
+        "Fish Fry",
+        "Fish Fry"
+      ],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "pass": true
+    },
+    {
+      "query": "pepperoni pizza",
+      "city": "Mumbai",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    },
+    {
+      "query": "salmon sushi",
+      "city": "Chennai",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    },
+    {
+      "query": "chicken biryani",
+      "city": "Pune",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    },
+    {
+      "query": "masala dosa",
+      "city": "Delhi",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    },
+    {
+      "query": "chocolate brownie",
+      "city": "Bengaluru",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    },
+    {
+      "query": "prawn curry",
+      "city": "Hyderabad",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    },
+    {
+      "query": "egg fried rice",
+      "city": "Mumbai",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    },
+    {
+      "query": "fish fry",
+      "city": "Delhi",
+      "category": "negative",
+      "names": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "pass": true
+    }
+  ]
+}
