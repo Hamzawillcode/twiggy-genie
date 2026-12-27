@@ -18,7 +18,8 @@ type Preview = {
   restaurant_name: string
 }
 type Pending = { kind:'place'|'extra', preview:Preview } | { kind:'cancel', id:string }
-type Choice = { id:string, restaurant:string, qty:number, swap?:string, price?:number }
+type Choice = { id:string, restaurant:string, qty:number, swap?:string, price?:number, name?:string, eta_min?:number }
+type HistoryEntry = { role:'user'|'assistant', text:string }
 export type Conversation = {
   city?:string
   activeRestaurant?:string
@@ -31,6 +32,7 @@ export type Conversation = {
   lastOrder?: string
   preferences?: Preferences
   shown?: string[]
+  history?: HistoryEntry[]
 }
 type Candidate = Dish & { policy_eligible:boolean, eta_min:number }
 type Reply = { reply:string, options?:string[], order?:unknown, preview?:Preview }
@@ -115,6 +117,8 @@ async function confirm(pending:Pending, state:Conversation, cart:Cart, call:Call
   delete state.shown
   delete state.displayed
   delete state.limits
+  delete state.choices
+  delete state.history
   return {reply:`Order ${order.order_id} placed for ${inr(order.total_paise)}. ETA ${order.eta_min} min.`, order, options:['Track order','Cancel order']}
 }
 
@@ -222,7 +226,10 @@ async function recommend(profile:Profile,state:Conversation,cart:Cart,call:CallT
   pool.sort((a,b) => (cheaperThan ? a.dish.price_paise-b.dish.price_paise : 0) ||
     (food.quick ? a.dish.eta_min-b.dish.eta_min : 0) || b.score-a.score || a.dish.id.localeCompare(b.dish.id))
   const shortlist = pool.filter((r,i) => pool.findIndex(x=>label(x.dish)===label(r.dish))===i).slice(0,3)
-  const choices = shortlist.map(({dish})=>({id:dish.id,restaurant:dish.restaurant_id,qty:food.qty,swap:swap?.dish_id,price:dish.price_paise}))
+  const choices = shortlist.map(({dish})=>({
+    id:dish.id,restaurant:dish.restaurant_id,qty:food.qty,swap:swap?.dish_id,
+    price:dish.price_paise,name:dish.name,eta_min:dish.eta_min,
+  }))
   if (food.buy && !swap) return choose(choices[0],state,call,cart)
   state.choices = choices
   if (!swap) state.shown = [...new Set([...(state.shown??[]),...shortlist.flatMap(r=>[r.dish.id,'dish:'+label(r.dish)])])]
@@ -249,9 +256,21 @@ async function respond(profile:Profile, state:Conversation, message:string, call
   const pending = state.pending
   const choices = state.choices ?? []
   delete state.pending
-  delete state.choices
   trace.step('intent')
-  const advice = await classify(message,!!choices.length,!!pending)
+  const activeLimits = state.limits ? {
+    diet: state.limits.diet,
+    ...(state.limits.maxPaise != null ? { max_price_inr: state.limits.maxPaise / 100 } : {}),
+    ...(state.limits.maxMinutes != null ? { max_eta_min: state.limits.maxMinutes } : {}),
+  } : undefined
+  const shortlist = choices.filter(c=>c.name && c.price!=null).slice(0,3).map(c=>({
+    name:c.name!, price_inr:c.price!*c.qty/100, ...(c.eta_min!=null ? {eta_min:c.eta_min} : {}),
+  }))
+  const advice = await classify(message,!!choices.length,!!pending,{
+    recentTurns:state.history,
+    activeTopic:state.preferences?.topic || undefined,
+    activeLimits,
+    shortlist,
+  })
   if (advice) {
     trace.modelUsed()
     trace.step('llm_'+advice.kind)
@@ -266,13 +285,17 @@ async function respond(profile:Profile, state:Conversation, message:string, call
   if (stale) {
     delete state.displayed
     delete state.shown
+    delete state.choices
   }
+  const activeChoices = stale ? [] : choices
   const route = routeIntent(message,{pending:pending?.kind,stale,lastOrder:state.lastOrder})
   if (route.kind==='reset') {
     if (cart.items.length) return { reply:'Please empty your cart before resetting chat preferences.', options:['View cart'] }
     delete state.limits
     delete state.preferences
     delete state.shown
+    delete state.choices
+    delete state.history
     return ambiguous
   }
   state.limits = restrictions(profile,message,state.limits)
@@ -299,15 +322,20 @@ async function respond(profile:Profile, state:Conversation, message:string, call
   if (route.kind==='preview') return quote(state,call,cart)
   if (/^(?:please )?(?:add|choose|order) (?:the )?(?:cheapest|least expensive)(?: one| item| option)?(?: to (?:my |the )?cart)?$/.test(text)) {
     if (stale) return changed
-    const best = choices.filter(c=>c.price!=null).sort((a,b)=>a.price!*a.qty-b.price!*b.qty)[0]
+    const best = activeChoices.filter(c=>c.price!=null).sort((a,b)=>a.price!*a.qty-b.price!*b.qty)[0]
     if (!best) return {reply:'Which dishes should I compare? Please ask for a shortlist first.'}
+    delete state.choices
     return choose(best,state,call,cart)
   }
   const pick = /^(?:add|swap for|choose|order) (d\d{4})$/.exec(text)
   const ordinal = /^(?:add |choose |order )?(?:the )?(first|second|third|1|2|3)(?: one)?$/.exec(text)?.[1]
   const index = ordinal ? ['first','second','third'].indexOf(ordinal) : -1
-  const selected = pick ? choices.find(c=>c.id.toLowerCase()===pick[1]) : ordinal ? choices[index>=0 ? index : Number(ordinal)-1] : undefined
-  if (selected) return stale ? changed : choose(selected,state,call,cart)
+  const selected = pick ? activeChoices.find(c=>c.id.toLowerCase()===pick[1]) : ordinal ? activeChoices[index>=0 ? index : Number(ordinal)-1] : undefined
+  if (selected) {
+    if (stale) return changed
+    delete state.choices
+    return choose(selected,state,call,cart)
+  }
   if (ordinal || text.startsWith('swap for ')) return {reply:'Which dish do you mean? Please give its name or ID.'}
   if (route.kind==='edit') {
     const remove = route.operation==='remove'
@@ -327,6 +355,7 @@ async function respond(profile:Profile, state:Conversation, message:string, call
     if (qty && (!allowed(target,state.limits) || total > (state.limits.maxPaise??Infinity))) return blocked(state.limits,profile.city)
     const next = await call('add_to_cart',{dish_id:target.dish_id,quantity:qty,set_quantity:true,expected_cart_version:cart.cart_version})
     state.cartVersion = next.cart.cart_version
+    delete state.choices
     return next.cart.items.length ? quote(state,call,next.cart) : {reply:'Your cart is now empty.'}
   }
   if (advice?.kind==='cart_read') return showCart(state,cart)
@@ -336,7 +365,7 @@ async function respond(profile:Profile, state:Conversation, message:string, call
     return {reply:`Your order is ${order.status.toLowerCase().replaceAll('_',' ')}.`,order}
   }
   trace.step('rewrite')
-  const {food,refine,cheaper,preferences} = rewrite(text,state.preferences,advice)
+  const {food,refine,cheaper,constraintFollowUp,preferences} = rewrite(text,state.preferences,advice)
   // A discovery request always shows choices. Only an explicit dish ID can skip selection.
   food.buy = route.kind==='food' && route.canAdd && /^(?:please )?(?:add|order|buy) (?:\d+ )?d\d{4}(?: to (?:my |the )?cart)?$/.test(text)
   if (!refine && !food.topic && !food.spicy && !food.light && !food.filling && !food.quick && !food.mild) {
@@ -349,14 +378,15 @@ async function respond(profile:Profile, state:Conversation, message:string, call
     return ambiguous
   }
   if (refine && stale) return changed
-  const reference = choices[0]?.price
+  const reference = activeChoices[0]?.price
   if (cheaper && !reference) {
     trace.step('clarify')
     return {reply:'What price should I stay under?'}
   }
   state.preferences = preferences
-  if (!refine || cheaper) delete state.shown
-  return recommend(profile,state,cart,call,food,trace,undefined,cheaper ? reference!*choices[0].qty : undefined)
+  if (!refine || cheaper || constraintFollowUp) delete state.shown
+  delete state.choices
+  return recommend(profile,state,cart,call,food,trace,undefined,cheaper ? reference!*activeChoices[0].qty : undefined)
 }
 
 type OnStep = (name:string)=>void
@@ -374,6 +404,16 @@ export async function turn(profile:Profile,state:Conversation,message:string,cal
     if (name==='place_order') delete state.activeRestaurant
     return response
   },{step,modelUsed:()=>{mode='model'}})
+  const reset = /^(?:start over|reset chat|new request)$/.test(clean(message).replace(/[.!]+$/,''))
+  if (!result.order && !reset) {
+    const cleanReply = result.reply.replace(/\s+/g, ' ').slice(0, 220)
+    const next: HistoryEntry[] = [
+      ...(state.history ?? []),
+      { role: 'user', text: message.slice(0, 180) },
+      { role: 'assistant', text: cleanReply },
+    ]
+    state.history = next.slice(-8)
+  }
   return {...result,tools,mode,steps}
 }
 

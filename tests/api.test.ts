@@ -97,6 +97,39 @@ test('Gemini API contract with simulated provider, real HTTP MCP and PostgreSQL'
   assert.equal((await http('/api/orders',undefined,token)).orders.length,0)
 })
 
+test('CONTEXT01 classify receives recentTurns, activeTopic, activeLimits, and shortlist across follow-ups',async t=>{
+  const token=await guest({city:'Bengaluru',diet:'veg',allergens:[]})
+  const endpoint='https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+  const originalFetch=globalThis.fetch
+  const before={...process.env}
+  t.after(()=>{
+    for(const name of ['GEMINI_API_KEY','GEMINI_MODEL','GENIE_MODEL_URL']) {
+      if (before[name]===undefined) delete process.env[name]
+      else process.env[name]=before[name]
+    }
+  })
+  Object.assign(process.env,{GEMINI_API_KEY:randomUUID(),GEMINI_MODEL:'',GENIE_MODEL_URL:'https://provider.invalid'})
+  const classifyPackets:any[]=[]
+  t.mock.method(globalThis,'fetch',async(input:Parameters<typeof fetch>[0],init?:RequestInit)=>{
+    if (input!==endpoint) return originalFetch(input,init)
+    const body=JSON.parse(String(init?.body))
+    const packet=JSON.parse(body.messages[1].content)
+    if (!packet.items) {
+      classifyPackets.push(packet)
+      return Response.json({choices:[{message:{content:JSON.stringify({kind:classifyPackets.length>1?'refine':'discovery',topic:classifyPackets.length===1?'desserts':'',preference:classifyPackets.length>1?'cheaper':'none'})}}]})
+    }
+    return Response.json({choices:[{message:{content:JSON.stringify({lead:'I would try PICK.'})}}]})
+  })
+  const first=await chat(token,'Find desserts')
+  assert.match(first.reply,/1\./)
+  const second=await chat(token,'under 200')
+  assert.equal(classifyPackets.length,2)
+  assert.equal(classifyPackets[1].activeTopic,'desserts')
+  assert.ok(Array.isArray(classifyPackets[1].recentTurns) && classifyPackets[1].recentTurns.length===2)
+  assert.ok(Array.isArray(classifyPackets[1].shortlist) && classifyPackets[1].shortlist.length>0)
+  assert.doesNotMatch(second.reply,/For something cheaper/)
+})
+
 const minimum: Record<string,string[]> = {
   search_restaurants:[], get_menu:['restaurant_id'],add_to_cart:['dish_id'],view_cart:[],
   preview_order:[],place_order:['confirmation_id'],track_order:['order_id'],cancel_order:['order_id']
@@ -215,4 +248,27 @@ test('AGENT01, YES01, YES02 real Genie calls MCP, refuses premature consent, req
   assert.deepEqual(ok.tools,['view_cart','preview_order','place_order'])
   await chat(separate,'yes')
   assert.equal((await http('/api/orders',undefined,separate)).orders.length,1)
+})
+
+test('LOC01 location search and resolve support area picks, city centroid reset, GPS snap, and out-of-area rejection',async()=>{
+  const token=await guest({city:'Bengaluru',diet:'veg',allergens:[]})
+  const initial=(await http('/api/profile',undefined,token)).profile
+  const suggested=await http('/api/locations?q=indira',undefined,token)
+  assert.equal(suggested.locations[0].id,'blr-indiranagar')
+  assert.equal('lat' in suggested.locations[0],false)
+  assert.equal('lng' in suggested.locations[0],false)
+  const picked=(await http('/api/location/resolve',{location_id:'blr-indiranagar'},token)).profile
+  assert.equal(picked.city,'Bengaluru')
+  assert.equal(picked.address,'Indiranagar')
+  assert.notEqual(picked.lat,initial.lat)
+  const reset=(await http('/api/location/resolve',{location_id:'city-bengaluru'},token)).profile
+  assert.equal(reset.city,'Bengaluru')
+  assert.equal(reset.address,'Bengaluru centre')
+  assert.ok(Math.abs(reset.lat-initial.lat)<1e-6 && Math.abs(reset.lng-initial.lng)<1e-6)
+  const snapped=(await http('/api/location/resolve',{lat:19.0596,lng:72.8295},token)).profile
+  assert.equal(snapped.city,'Mumbai')
+  assert.equal(snapped.address,'Bandra West')
+  const far=await http('/api/location/resolve',{lat:51.5074,lng:-0.1278},token,422)
+  assert.equal(far.error.code,'LOCATION_OUT_OF_SERVICE_AREA')
+  await http('/api/location/resolve',{location_id:'unknown-area'},token,404)
 })

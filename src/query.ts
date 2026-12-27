@@ -20,9 +20,12 @@ type Advice = Awaited<ReturnType<typeof classify>>
 
 export function rewrite(text:string, prior:Preferences|undefined, advice:Advice) {
   const food = parseFood(text)
-  const cheaper = /\b(?:cheaper|less expensive|more affordable|lower price)\b/.test(text) || (!!prior && advice?.kind==='refine' && advice.preference==='cheaper')
+  const hasPriceBound = /\b(?:under|below|less than|within|up to|at most|max(?:imum)?|budget(?: of)?|upto|no more than)\s*(?:₹|rs\.?|inr)?\s*\d+/i.test(text)
+  const hasEtaBound = /\b(?:under|below|within|in|by)\s*\d+\s*(?:mins?|minutes?)\b/i.test(text)
+  const cheaper = /\b(?:cheaper|less expensive|more affordable|lower price)\b/.test(text) || (!hasPriceBound && !!prior && advice?.kind==='refine' && advice.preference==='cheaper')
   const alternatives = /^(?:suggest alternatives|anything else|other options|show more|more options|something else)(?: please)?\??$/.test(text)
-  const refine = alternatives || cheaper || (!!prior && advice?.kind==='refine' && !food.id && !food.restaurant && !food.light && !food.filling) || /^(?:make (?:it|that) (?:lighter|quicker|faster|spicier|milder)|faster|less spicy|milder|spicier)$/.test(text)
+  const constraintFollowUp = !!prior && (hasPriceBound || hasEtaBound) && !food.id && !food.restaurant && !food.topic && !food.light && !food.filling
+  const refine = alternatives || cheaper || constraintFollowUp || (!!prior && advice?.kind==='refine' && !food.id && !food.restaurant && !food.light && !food.filling) || /^(?:make (?:it|that) (?:lighter|quicker|faster|spicier|milder)|faster|less spicy|milder|spicier)$/.test(text)
   if (refine) {
     const lighter = /\blighter\b/.test(text)
     const hotter = food.spicy || /\bspicier\b/.test(text)
@@ -43,7 +46,7 @@ export function rewrite(text:string, prior:Preferences|undefined, advice:Advice)
     }
   }
   const {light,quick,filling,spicy,mild,topic} = food
-  return {food,cheaper,refine,preferences:{light,quick,filling,spicy,mild,topic}}
+  return {food,cheaper,refine,constraintFollowUp,preferences:{light,quick,filling,spicy,mild,topic}}
 }
 
 export function extract(profile:Profile, limits:Restrictions, food:Food, cap:number) {

@@ -46,14 +46,17 @@ const reasons = {
 }
 type Reason = keyof typeof reasons
 
-export function travelMinutes(from: Coordinates, to: Coordinates) {
+export function distanceKm(from: Coordinates, to: Coordinates) {
   const radians = Math.PI / 180
   const dLat = (to.lat - from.lat) * radians
   const dLng = (to.lng - from.lng) * radians
   const a = Math.sin(dLat / 2) ** 2 +
     Math.cos(from.lat * radians) * Math.cos(to.lat * radians) * Math.sin(dLng / 2) ** 2
-  const kilometres = 2 * 6371 * Math.asin(Math.sqrt(Math.min(1, a)))
-  return Math.ceil(kilometres * 60 / 20)
+  return 2 * 6371 * Math.asin(Math.sqrt(Math.min(1, a)))
+}
+
+export function travelMinutes(from: Coordinates, to: Coordinates) {
+  return Math.ceil(distanceKm(from, to) * 60 / 20)
 }
 
 function overBudget(profile: Profile, total: number) {

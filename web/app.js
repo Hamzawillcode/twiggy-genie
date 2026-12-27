@@ -195,39 +195,108 @@ function account() {
     p.email ? button('Sign out', logout, 'textlink') : button('Sign in', () => auth(false), 'textlink'))
   const form = formPanel('Profile & preferences', 'Save preferences',
     data => changeProfile(preferences(data)), identity, ...restrictions(p))
-  form.append(button('Delivery settings · ' + p.city, delivery, 'secondary'))
+  form.append(button('Delivery location · ' + locationLabel(p), delivery, 'secondary'))
   if (!p.email) {
     form.append(el('p', 'muted', 'Guest activity stays in this session. A new account starts with a separate cart.'),
       button('Create account', () => auth(true), 'textlink'))
   }
 }
 
+function applyProfile(profile, message = 'Preferences updated.') {
+  state.profile = profile
+  panel.close()
+  profileLabels()
+  return Promise.all([refreshCart(), resetSearch()]).then(() => notice(message))
+}
+
 function delivery() {
-  const p = state.profile
-  const city = citySelect(p.city)
-  const address = input('address', 'text', 'Home or office', p.address)
-  address.maxLength = 200
-  const lat = Object.assign(input('lat','number','Automatic',p.lat), {step:'any', min:'-90', max:'90'})
-  const lng = Object.assign(input('lng','number','Automatic',p.lng), {step:'any', min:'-180', max:'180'})
-  city.onchange = () => { lat.value = ''; lng.value = ''; address.value = '' }
-  formPanel('Delivery location', 'Update location', data => {
-    const change = {city: data.get('city')}
-    if (address.value.trim()) change.address = address.value.trim()
-    if (!!lat.value !== !!lng.value) throw new Error('Enter both coordinates or leave both blank.')
-    if (lat.value) Object.assign(change, {lat: Number(lat.value), lng: Number(lng.value)})
-    return changeProfile(change)
-  }, field('City', city), field('Address label', address),
-  el('div', 'pair', field('Latitude', lat), field('Longitude', lng)),
-  el('p', 'muted', 'Delivery estimates use these coordinates. Leave them blank when switching cities to use the city centre.'))
+  const box = el('input')
+  box.type = 'search'
+  box.placeholder = 'Enter your delivery location'
+  box.maxLength = 120
+  box.autocomplete = 'off'
+  box.setAttribute('aria-label', 'Enter your delivery location')
+  const searchBar = el('div', 'location-input', icon('pin'), box)
+  const list = el('div', 'location-list')
+  list.setAttribute('role', 'listbox')
+  list.setAttribute('aria-label', 'Location suggestions')
+  const useCurrent = el('button', 'location-item current', icon('locate', true),
+    el('span', 'location-text', el('b', '', 'Use my current location'), el('small', '', 'Using GPS')))
+  useCurrent.type = 'button'
+  useCurrent.onclick = () => run(async () => {
+    if (!navigator.geolocation) {
+      throw new Error('Location detection is unavailable in this browser. Search for your area instead.')
+    }
+    const labelEl = useCurrent.querySelector('b')
+    const oldText = labelEl.textContent
+    labelEl.textContent = 'Detecting your location…'
+    try {
+      const coords = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(
+          pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          err => reject(new Error(
+            err.code === 1
+              ? 'Location access was denied. Search for your area instead.'
+              : 'Could not determine your location. Search for your area instead.'
+          )),
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+        )
+      })
+      const { profile } = await request('location/resolve', coords)
+      await applyProfile(profile, 'Location updated to ' + locationLabel(profile) + '.')
+    } finally {
+      labelEl.textContent = oldText
+    }
+  }, useCurrent)
+
+  let latest = 0
+  let items = []
+  async function load(q = '') {
+    const stamp = ++latest
+    const { locations } = await request('locations' + (q ? '?q=' + encodeURIComponent(q) : ''))
+    if (stamp !== latest) return
+    items = locations
+    const rows = locations.map(item => {
+      const row = button('', async () => {
+        const { profile } = await request('location/resolve', { location_id: item.id })
+        await applyProfile(profile, 'Location updated to ' + locationLabel(profile) + '.')
+      }, 'location-item')
+      row.setAttribute('role', 'option')
+      row.append(
+        icon('pin', true),
+        el('span', 'location-text',
+          el('b', '', item.label),
+          el('small', '', item.kind === 'city' ? 'City centre' : item.city))
+      )
+      return row
+    })
+    if (!rows.length) {
+      list.replaceChildren(el('p', 'hint location-empty', 'No matching areas found. Try Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, or Pune.'))
+      return
+    }
+    list.replaceChildren(...rows)
+  }
+
+  let debounce
+  box.oninput = () => {
+    clearTimeout(debounce)
+    debounce = setTimeout(() => load(box.value.trim()).catch(problem), 150)
+  }
+  box.onkeydown = event => {
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    if (items[0]) list.querySelector('button')?.click()
+  }
+
+  const card = el('div', 'location-dropdown', useCurrent, list)
+  show('location', 'Delivery location', el('div', 'location-picker', searchBar, card))
+  box.focus()
+  load().catch(problem)
 }
 
 async function changeProfile(changes) {
   const {profile} = await request('profile', changes, 'PATCH')
-  state.profile = profile
-  panel.close()
-  profileLabels()
-  await Promise.all([refreshCart(), resetSearch()])
-  notice('Preferences updated.')
+  await applyProfile(profile)
 }
 
 function auth(register) {
@@ -258,9 +327,13 @@ async function logout() {
   location.reload()
 }
 
+function locationLabel(p) {
+  return !p.address || p.address === p.city + ' centre' ? p.city : p.address
+}
+
 function profileLabels() {
   const p = state.profile
-  $('city-name').textContent = p.city
+  $('city-name').textContent = locationLabel(p)
   $('preferences').querySelector('span').textContent = [
     diets[p.diet], ...(p.allergens.length ? [p.allergens.length + ' excluded'] : []),
     ...(p.budget ? ['₹' + p.budget + ' limit'] : ['Food preferences'])

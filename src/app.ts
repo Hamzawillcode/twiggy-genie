@@ -4,6 +4,7 @@ import helmet from 'helmet'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
 import { authenticate, register, login, logout, modifyProfile } from './auth.ts'
+import { searchLocations, resolveLocation } from './locations.ts'
 import { listOrders } from './commerce.ts'
 import { pool } from './db.ts'
 import { action, mcp, throughMcp, publicError } from './mcp.ts'
@@ -67,6 +68,13 @@ app.post('/api/auth/logout',async(_req,res)=>{
 app.get('/api/profile',(_req,res)=>{res.json({profile:res.locals.profile})})
 app.patch('/api/profile',async(req,res)=>{
   res.json({profile:await modifyProfile(res.locals.profile.id,req.body)})
+})
+app.get('/api/locations',(req,res)=>{
+  const query = typeof req.query.q==='string'?req.query.q.slice(0,120):undefined
+  res.json({locations:searchLocations(query,res.locals.profile.city)})
+})
+app.post('/api/location/resolve',async(req,res)=>{
+  res.json({profile:await resolveLocation(res.locals.profile.id,req.body)})
 })
 app.get('/api/orders',async(_req,res)=>{res.json({orders:await listOrders(res.locals.profile.id)})})
 app.post('/api/tools/:name',async(req,res)=>{

@@ -4,6 +4,11 @@ import { allowed, approves, parseFood, restrictions } from '../src/intent.ts'
 import { turn, type Conversation } from '../src/genie.ts'
 import type { CallTool, Profile } from '../src/shared.ts'
 
+// Fixture turns must finish without starting a persistent retrieval worker or calling a provider.
+process.env.RAG_ENABLED='false'
+delete process.env.GEMINI_API_KEY
+delete process.env.GENIE_MODEL_KEY
+
 const user:Profile = {id:'a',email:null,diet:'veg',allergens:['peanut'],city:'Bengaluru',lat:13,lng:77,budget:null,address:'',version:1}
 
 test('a chat instruction never expands diet, allergies, or budget',()=>{
@@ -126,4 +131,27 @@ test('retrieved text cannot place an order or override a later dietary restricti
   const blocked = await turn(user,state,'Add D0001',call)
   assert.ok(!blocked.preview)
   assert.ok(!blocked.order)
+})
+
+test('explicit price follow-up keeps prior dessert topic and items under the new cap',async()=>{
+  const state:Conversation={}
+  const call:CallTool = async (tool) => {
+    switch (tool) {
+      case 'view_cart': return {cart:{items:[],total_paise:0,cart_version:0}}
+      case 'search_restaurants': return {restaurants:[{id:'R047',name:'Coastal Point 47',cuisine:'Desserts'}]}
+      case 'get_menu':
+        return {items:[
+          {id:'D1151',restaurant_id:'R047',name:'Gulab Jamun (Large)',veg_type:'veg',jain_friendly:true,allergens:[],spice_level:0,price_paise:12600,eta_min:41,rating:4.6,policy_eligible:true},
+          {id:'D1152',restaurant_id:'R047',name:'Rasmalai (Large)',veg_type:'veg',jain_friendly:true,allergens:[],spice_level:0,price_paise:25000,eta_min:45,rating:4.8,policy_eligible:true},
+        ]}
+      default: throw new Error('Unexpected '+tool)
+    }
+  }
+  const first = await turn(user,state,'Find desserts',call)
+  assert.match(first.reply,/Gulab Jamun \(Large\)/)
+  await turn(user,state,'view cart',call)
+  const follow = await turn(user,state,'under 200',call)
+  assert.match(follow.reply,/Gulab Jamun \(Large\)/)
+  assert.doesNotMatch(follow.reply,/Rasmalai|For something cheaper/)
+  assert.ok((state.history?.length ?? 0) >= 4)
 })

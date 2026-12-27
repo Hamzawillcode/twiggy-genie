@@ -8,7 +8,7 @@ Browse 120 restaurants across six cities, order from their menus, or ask Genie t
 
 ## Open the local platform
 
-Open [Twiggy on this computer](http://127.0.0.1:3030). A new browser session starts with an isolated demo profile. Set the city using the location button. Use the profile button to set dietary preferences, allergens and a budget, or create a persistent account. Registration starts a new cart.
+Open [Twiggy on this computer](http://127.0.0.1:3030). A new browser session starts with an isolated demo profile. Set your delivery area using the location button (**Enter your delivery location** or **Use my current location**). Use the profile button to set dietary preferences, allergens and a budget, or create a persistent account. Registration starts a new cart.
 
 Try "Order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian". Check the price and ETA. Reply "yes" only after reviewing the preview. You can also browse by ID, for example `D0001` in Bengaluru. Use "start over" with an empty cart to clear chat constraints.
 

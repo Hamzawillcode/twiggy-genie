@@ -38,3 +38,18 @@ test('preference changes do not leak into unrelated requests',()=>{
   assert.equal(rewrite("i'm vegetarian, something spicy under ₹300",undefined,undefined).food.topic,'')
   assert.equal(rewrite('anything light under 250 that gets here fast',undefined,undefined).food.topic,'')
 })
+
+test('explicit price or ETA follow-ups keep prior topic without triggering cheaper-than-shown',()=>{
+  const desserts=rewrite('find desserts',undefined,undefined)
+  assert.equal(desserts.preferences.topic,'desserts')
+  const under200=rewrite('under 200',desserts.preferences,{kind:'refine',topic:'',preference:'cheaper'})
+  assert.equal(under200.refine,true)
+  assert.equal(under200.cheaper,false)
+  assert.equal(under200.constraintFollowUp,true)
+  assert.equal(under200.food.topic,'desserts')
+  const fast=rewrite('within 40 minutes',under200.preferences,undefined)
+  assert.equal(fast.refine,true)
+  assert.equal(fast.cheaper,false)
+  assert.equal(fast.constraintFollowUp,true)
+  assert.equal(fast.food.topic,'desserts')
+})
