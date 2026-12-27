@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+.local/
+*.log
+*.key
+*.pem
+test-results/
+coverage/
+dist/
+.DS_Store
