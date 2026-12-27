@@ -11,6 +11,10 @@ from rag.chunks import build_chunks
 
 MODEL = "BAAI/bge-small-en-v1.5"
 REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+COMPACT = os.getenv("RAG_ENGINE") == "int8"
+if COMPACT:
+    from rag.compact import Encoder, REVISION
+    MODEL = "Xenova/bge-small-en-v1.5/int8"
 ROOT = Path(".local/rag")
 INDEX = ROOT / "index.npz"
 FORMAT = 2
@@ -18,6 +22,8 @@ DIM = 384
 
 
 def load_model():
+    if COMPACT:
+        return Encoder()
     from sentence_transformers import SentenceTransformer
     import torch
     torch.set_num_threads(min(4, os.cpu_count() or 1))
