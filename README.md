@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+[Open the live demo](https://twiggy-genie-tyu2.onrender.com) · [Service health](https://twiggy-genie-tyu2.onrender.com/health)
+
 Browse 120 restaurants across six cities, order from their menus, or ask Genie to help. Checkout, tracking, and cancellation are simulated. No real money or delivery is involved.
 
 [Desktop preview](evidence/desktop.png) · [Mobile preview](evidence/mobile.png) · [Genie conversation](evidence/chat.png) · [Architecture](ARCHITECTURE.md) · [Platform contract](contracts/platform.md)
@@ -101,16 +103,17 @@ A new incognito window creates an isolated Bengaluru demo identity. No shared pa
 ### Feature status and AI usage log
 
 - **Available locally.** PostgreSQL catalog, BGE embeddings, lexical retrieval, semantic reranking, persistent preferences, MCP checkout, streaming UI and cart sync. See [live discovery results](evidence/agentic.json) and [conversation checks](evidence/journeys.json).
-- **Google Gemini.** The backend supplies verified menu facts and handles every transaction. If credentials are absent or a response fails validation, Genie falls back to local rules. A live local chat verified both `llm_discovery` and `hosted_response`. On this Windows host, Node timed out connecting to Google. Setting `GEMINI_HTTP_TRANSPORT=python` uses Python's HTTPS client for the same hosted API. Restart after changing settings. Public hosting remains unverified.
+- **Google Gemini.** The backend supplies verified menu facts and handles every transaction. If credentials are absent or a response fails validation, Genie falls back to local rules. A live local chat verified both `llm_discovery` and `hosted_response`. On this Windows host, Node timed out connecting to Google. Setting `GEMINI_HTTP_TRANSPORT=python` uses Python's HTTPS client for the same hosted API. Restart after changing settings. The [Render check](evidence/render-live.json) verified Gemini discovery, MCP menu facts, cart selection, and an impossible request. It placed no orders.
 - **Engineering assistance.** Codex and delegated workers implemented ranking, streaming and independent test cases. Runtime AI uses the pinned BGE encoder and the optional chat provider. [Decisions](decisions.tsv) record experiments and observed failures. [Architecture](ARCHITECTURE.md) describes model boundaries, wire format and data handling.
 
-## Later deployment
+## Render deployment
 
-The repository includes a [Dockerfile](Dockerfile) for one HTTP service. Docker and public hosting have not been exercised. No cloud database has been provisioned.
+The [Blueprint](render.yaml) connects a free Docker web service to private Render Postgres in Singapore. The [Dockerfile](Dockerfile) builds the index offline for runtime use. On startup the container runs the database migration, checks the catalog and starts the app. Do not run local database setup in the service.
 
-1. Choose a region and managed PostgreSQL provider. Use separate application and test databases, TLS verification, backups, and a private credential. Never copy the local cluster into the image.
-2. Configure production `DATABASE_URL`, `PUBLIC_ORIGIN` with the exact HTTPS origin, and the platform port. Use `HOST=0.0.0.0` in a container. Leave test credentials out of the service.
-3. Apply `npm run db:migrate` as a release step against the chosen application database before starting the service. This loads v1 on first use. Do not run the local cluster setup script in production.
-4. Check public HTTPS, proxy origin and rate-limit settings, access to `/health`, the MCP endpoint, authentication, and checkout. Verify the evaluator's tool schemas and run the public client checks before submission. Plan expiry cleanup for demo records before sustained public traffic.
+1. For the existing service, push reviewed changes to the connected GitHub `main` branch. Render deploys them at the same URL. A new Blueprint would create separate resources.
+2. Store `GEMINI_API_KEY` in Render's environment settings. The Blueprint supplies `DATABASE_URL` via the database reference. The app uses Render's port and external URL unless `PUBLIC_ORIGIN` overrides the origin. See [.env.example](.env.example) for local options.
+3. Wait for both fields of `/health` to read `ready`. Open the demo in a private window. Use the chat test above. External clients use [Streamable HTTP MCP](https://twiggy-genie-tyu2.onrender.com/mcp) with a per-user bearer token. Point the token example above at the HTTPS origin.
+4. The demo allows eight Gemini calls per minute and 100 per Node process. A turn can make two calls. After the cap, deterministic responses and catalog retrieval continue. Restarting resets the counters. Configure account-level limits separately if needed.
+5. Free services can take about a minute to wake after 15 minutes idle. Export any needed data before the free database expires after 30 days. See [Render free limits](https://render.com/docs/free).
 
 Photo sources and font license are in [ASSETS.md](ASSETS.md).

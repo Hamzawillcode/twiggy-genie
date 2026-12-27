@@ -13,6 +13,8 @@ import { retrievalStatus } from './retrieval.ts'
 
 export const app = express()
 app.disable('x-powered-by')
+// Render terminates HTTPS. Only trust the nearest hop, never the entire forwarded chain.
+if (process.env.RENDER==='true' && process.env.RENDER_EXTERNAL_URL) app.set('trust proxy',1)
 const publicUrl = process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL
 export const origin = publicUrl ? new URL(publicUrl) : undefined
 app.use(helmet({

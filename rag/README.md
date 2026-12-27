@@ -60,4 +60,4 @@ See [development scores](../evidence/rag.json) and [follow-up scores](../evidenc
 
 ## Online deployment
 
-The [Dockerfile](../Dockerfile) installs CPU dependencies and builds the v2 index from the v1 seed. Production workers load offline over private stdin and stdout. Each Node replica loads a separate encoder. Budget memory per replica and use worker readiness for smoke checks. A customized catalog requires rebuilding against its own export. The Docker build and hosted performance remain unverified.
+The [Dockerfile](../Dockerfile) installs CPU dependencies and builds the v2 index from the v1 seed. Production workers load offline over private stdin and stdout. Each Node replica loads a separate encoder. Budget memory per replica and use worker readiness for smoke checks. A customized catalog requires rebuilding against its own export. The deployed image uses [int8 BGE](compact.py) with pinned model and tokenizer hashes. The [Render run](../evidence/render-live.json) verified retrieval and reranking. Sustained throughput remains unmeasured.

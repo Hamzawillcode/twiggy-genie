@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-27T18:08:56.905344+00:00",
+  "base": "https://twiggy-genie-tyu2.onrender.com",
+  "tools": [
+    "add_to_cart",
+    "cancel_order",
+    "get_menu",
+    "place_order",
+    "preview_order",
+    "search_restaurants",
+    "track_order",
+    "view_cart"
+  ],
+  "unauthenticatedStatus": 401,
+  "discovery": [
+    "intent",
+    "llm_discovery",
+    "view_cart",
+    "rewrite",
+    "filters",
+    "search_restaurants",
+    "get_menu",
+    "get_menu",
+    "get_menu",
+    "get_menu",
+    "get_menu",
+    "semantic_rerank",
+    "grounded_response",
+    "hosted_response"
+  ],
+  "items": [
+    {
+      "id": "D2114",
+      "name": "Mysore Masala Dosa (Regular)",
+      "veg_type": "veg",
+      "allergens": [],
+      "price_paise": 27200,
+      "eta_min": 19,
+      "spice_level": 4
+    },
+    {
+      "id": "D1815",
+      "name": "Kadai Paneer (Regular)",
+      "veg_type": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "price_paise": 27200,
+      "eta_min": 27,
+      "spice_level": 4
+    },
+    {
+      "id": "D2421",
+      "name": "Chole Bhature (Special)",
+      "veg_type": "veg",
+      "allergens": [
+        "gluten"
+      ],
+      "price_paise": 28600,
+      "eta_min": 24,
+      "spice_level": 4
+    }
+  ],
+  "added": "D2114",
+  "followup": [
+    "intent",
+    "llm_cart_mutation",
+    "view_cart",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+  ],
+  "orders": 0,
+  "impossible": [
+    [
+      "intent",
+      "llm_discovery",
+      "view_cart",
+      "rewrite",
+      "filters",
+      "search_restaurants",
+      "retry",
+      "search_restaurants",
+      "clarify"
+    ],
+    [
+      "intent",
+      "llm_refine",
+      "view_cart",
+      "rewrite",
+      "clarify"
+    ]
+  ]
+}

@@ -39,8 +39,14 @@ The seed stores rupees. The migration converts them to integer paise. The quoted
 
 Search and menu responses omit merchant descriptions. The optional generator receives untrusted dish labels as data, with no tool access. The backend checks structured diet and allergen data independently, including egg tags on nonvegetarian dishes. Unknown safety metadata blocks eligibility. Menu tags cannot guarantee against cross-contact.
 
+## Render runtime
+
+One Docker service serves the UI, Commerce API and authenticated MCP endpoint. A private Postgres connection keeps the catalog, per-user data and checkout state across service restarts. The image builds 92 vectors for 46 concepts from the same seed as the migration. The int8 ONNX BGE encoder runs locally for retrieval to fit free-tier memory. Gemini is the only chat model in this deployment. Changing the catalog requires rebuilding the index and updating the database together.
+
+The Docker entrypoint runs the migration before Node starts. The app checks request hosts and origins against Render's external URL and local loopback addresses. On Render only, Express trusts the nearest proxy hop for IP rate limits. Reassess the hop count if the ingress changes. Gemini also has a process-wide request budget. A restart resets that budget, so it cannot enforce an account-level spend limit.
+
 ## Verification and limits
 
 The [tests](tests) exercise the real database, the HTTP API, all eight tools with an SDK client, and multi-turn Genie. The [evaluation runner](eval/run.ts) keeps original requests and expected outcomes separate and reads orders back after each attempt. The [local report](evidence/local-intents.json) records exact task outcomes and limitations. The [decision log](decisions.tsv) records experiments, including initial setup failures.
 
-The original task-specific brief remains unavailable. [The local contract](contracts/platform.md) records inferred fields, wire units, and confirmation behavior for comparison before a public release. The platform has no payment processor or courier integration. Live Gemini inference was verified through the local web API. Desktop MCP applications and remote hosting remain unverified.
+The original task-specific brief remains unavailable. [The local contract](contracts/platform.md) records inferred fields, wire units, and confirmation behavior for comparison with the organizer's brief. The platform has no payment processor or courier integration. Live Gemini inference was verified locally and on Render. The [public API check](evidence/render-live.json) also exercised authenticated MCP tools. Desktop MCP applications remain unverified.
